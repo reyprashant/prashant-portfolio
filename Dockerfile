@@ -65,9 +65,9 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-# Read from disk at runtime (process.cwd()): blog post list and OG image fonts.
+# Read from disk at runtime (process.cwd()): blog post list, OG fonts and photo.
 COPY --from=builder --chown=nextjs:nodejs /app/src/content/blog ./src/content/blog
-COPY --from=builder --chown=nextjs:nodejs /app/src/assets/fonts ./src/assets/fonts
+COPY --from=builder --chown=nextjs:nodejs /app/src/assets ./src/assets
 
 # The image optimiser writes its cache here; keep it writable for the app user.
 RUN mkdir -p .next/cache/images && chown -R nextjs:nodejs .next/cache

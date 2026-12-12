@@ -93,6 +93,16 @@ export function eventForLink(anchor: HTMLAnchorElement): {
     return { name: "linkedin_click", params: { link_location: location } };
   if (host === "github.com")
     return { name: "github_click", params: { link_location: location } };
+  const network =
+    host === "instagram.com"
+      ? "instagram"
+      : host === "facebook.com"
+        ? "facebook"
+        : host === "medium.com" || host.endsWith(".medium.com")
+          ? "medium"
+          : null;
+  if (network)
+    return { name: "social_click", params: { link_location: location, network } };
   return null;
 }
 

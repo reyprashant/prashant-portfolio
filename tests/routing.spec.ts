@@ -160,3 +160,32 @@ test("www host redirects to the apex in one hop", async ({ request }) => {
   expect(res.status()).toBe(301);
   expect(res.headers()["location"]).toBe("https://prashantadhikari.com/about?x=1");
 });
+
+test("social profiles and emails are linked and in Person.sameAs", async ({ page }) => {
+  const profiles = [
+    "https://www.linkedin.com/in/reyprashant/",
+    "https://github.com/reyprashant",
+    "https://medium.com/@subash96240",
+    "https://www.instagram.com/rey.prashant/",
+    "https://www.facebook.com/subash.junior.96",
+  ];
+  await page.goto("/contact");
+  for (const href of profiles) {
+    await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(
+    page.locator('a[href="mailto:prashantadhikari1216@gmail.com"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('a[href="mailto:prashantadhikari@dioriteinnovation.com"]'),
+  ).toHaveCount(1);
+
+  const blocks = await page
+    .locator('script[type="application/ld+json"]')
+    .allTextContents();
+  const person = blocks
+    .flatMap((b) => [JSON.parse(b)].flat())
+    .find((d: { "@type": string }) => d["@type"] === "Person");
+  expect(person.sameAs).toEqual(profiles);
+  expect(person.email).toBe("mailto:prashantadhikari1216@gmail.com");
+});

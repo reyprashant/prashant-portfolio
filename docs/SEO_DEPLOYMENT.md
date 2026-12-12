@@ -17,7 +17,8 @@ NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com
 # Google Analytics 4. Docker builds default to G-XYF47VX7J9; set empty to turn off.
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XYF47VX7J9
 
-# Shown on /contact and in Person schema when set.
+# Optional override of the personal email in src/data/site.ts
+# (prashantadhikari1216@gmail.com). The work email is fixed in site.ts.
 NEXT_PUBLIC_CONTACT_EMAIL=
 NEXT_PUBLIC_CONTACT_PHONE=
 
@@ -189,6 +190,7 @@ Events the site sends (only after consent, never with form contents):
 | `phone_click` | Any `tel:` link |
 | `linkedin_click` | Any link to linkedin.com |
 | `github_click` | Any link to github.com |
+| `social_click` | Instagram, Facebook or Medium link (`network` parameter) |
 | `cv_download` | A link to a PDF with "cv" or "resume" in its path (no CV is on the site yet) |
 
 ## 6. Bing Webmaster Tools
@@ -212,7 +214,7 @@ LinkedIn.
    `v=DMARC1; p=none; rua=mailto:YOUR-INBOX`.
 3. Create an API key with *Sending access* only. Set `RESEND_API_KEY`,
    `CONTACT_FROM_EMAIL=Website <hello@prashantadhikari.com>`,
-   `CONTACT_TO_EMAIL=` your inbox, `CONTACT_FORM_SECRET`. Restart.
+   `CONTACT_TO_EMAIL=prashantadhikari1216@gmail.com`, `CONTACT_FORM_SECRET`. Restart.
 4. Send a real message from /contact and confirm it arrives, and that
    *Reply* goes to the sender's address. Check the Resend log shows
    "Delivered". Until this test passes, delivery is unverified.

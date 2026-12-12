@@ -74,7 +74,7 @@ export function personSchema() {
     knowsAbout: site.knowsAbout,
     knowsLanguage: site.languages,
     sameAs: site.social.map((s) => s.href),
-    ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),
+    email: `mailto:${site.contact.email}`,
   };
 }
 

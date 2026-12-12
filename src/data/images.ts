@@ -25,21 +25,24 @@ function local(
 }
 
 export const images = {
-  /* Home hero. Square crop from 768px up (the hero column is roughly square), 3:4 below.
-     Mirrored from the original so the face sits on the right, away from the headline. */
+  /* Home hero. Studio headshot supplied December 2026 (1672x941 original in
+     context/source-images/personal/headshot-2026-12.png). New file names, not
+     the old ones, so cached optimiser output cannot serve the previous photo.
+     Square crop from
+     768px up with the face right of centre, away from the headline; 3:4 below. */
   heroPortraitDesktop: local(
-    "/images/home/hero-desktop.webp",
-    2000,
-    2000,
-    "Prashant Adhikari standing outdoors with arms folded, in a white shirt against green foliage",
-    "70% 0%",
+    "/images/home/hero-headshot-desktop.webp",
+    941,
+    941,
+    "Prashant Adhikari, smiling, in glasses, a navy blazer and white shirt against a grey studio background",
+    "50% 20%",
   ),
   heroPortraitMobile: local(
-    "/images/home/hero-mobile.webp",
-    1200,
-    1600,
-    "Prashant Adhikari standing outdoors with arms folded, in a white shirt against green foliage",
-    "50% 0%",
+    "/images/home/hero-headshot-mobile.webp",
+    706,
+    941,
+    "Prashant Adhikari, smiling, in glasses, a navy blazer and white shirt against a grey studio background",
+    "50% 10%",
   ),
 
   /* What I do cards (9:10). */

@@ -11,5 +11,6 @@ export default function Image() {
     lines: ["BUILDING POKHARA'S", "NEXT BUILDERS."],
     accentLine: 1,
     eyebrow: "Pokhara, Nepal",
+    photo: true,
   });
 }

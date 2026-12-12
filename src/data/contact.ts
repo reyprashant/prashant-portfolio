@@ -49,6 +49,8 @@ export const directContact = {
   intro: "Prefer to reach out directly?",
   labels: {
     email: "Email",
+    workEmail: "Work email",
+    elsewhere: "Elsewhere",
     phone: "Phone or WhatsApp",
     linkedin: "LinkedIn",
     location: "Location",

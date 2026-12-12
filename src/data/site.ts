@@ -77,14 +77,28 @@ export const site = {
   alumniOf: "Pokhara University",
   copyright: "2026 Prashant Adhikari",
 
-  /** Confirmed profiles only (CV). Others are added here when Prashant supplies them. */
+  /**
+   * Profiles Prashant confirmed on 13 December 2026. Rendered in the footer
+   * and used as Person.sameAs, so only his own accounts belong here.
+   */
   social: [
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/reyprashant",
+      href: "https://www.linkedin.com/in/reyprashant/",
       external: true,
     },
     { label: "GitHub", href: "https://github.com/reyprashant", external: true },
+    { label: "Medium", href: "https://medium.com/@subash96240", external: true },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/rey.prashant/",
+      external: true,
+    },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/subash.junior.96",
+      external: true,
+    },
   ],
 
   /** Organisations where he works. */
@@ -102,11 +116,14 @@ export const site = {
     },
   ],
 
-  /** Rendered only when set. See .env.example. */
   contact: {
-    email: publicEnv.contactEmail || null,
+    /** Personal address: primary contact and Person.email in schema. */
+    email: publicEnv.contactEmail || "prashantadhikari1216@gmail.com",
+    /** Work address at Diorite Innovation. */
+    workEmail: "prashantadhikari@dioriteinnovation.com",
+    /** Rendered only when NEXT_PUBLIC_CONTACT_PHONE is set. */
     phone: publicEnv.contactPhone || null,
-    linkedin: "https://www.linkedin.com/in/reyprashant",
+    linkedin: "https://www.linkedin.com/in/reyprashant/",
     linkedinLabel: "linkedin.com/in/reyprashant",
   },
 } as const;

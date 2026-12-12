@@ -23,7 +23,7 @@ export const privacyContent = {
       title: "Analytics",
       paragraphs: [
         "This site can use Google Analytics 4 to understand which pages are read, roughly where visitors come from, and which contact links are used. It is off until you choose Accept in the banner at the bottom of the page. If you choose Decline, or make no choice, no Google Analytics script is loaded and no analytics cookie is set.",
-        "When it is on, Google Analytics records pages viewed, approximate location, device type and clicks on contact links such as email, LinkedIn and GitHub. It never receives what you type into the contact form. Google Analytics 4 does not log or store IP addresses. Advertising features and Google signals are not used.",
+        "When it is on, Google Analytics records pages viewed, approximate location, device type and clicks on contact and social links such as email, LinkedIn, GitHub, Medium, Instagram and Facebook. It never receives what you type into the contact form. Google Analytics 4 does not log or store IP addresses. Advertising features and Google signals are not used.",
         "You can change your choice at any time with Cookie settings at the bottom of every page.",
       ],
     },
@@ -39,7 +39,7 @@ export const privacyContent = {
       id: "external-links",
       title: "External links",
       paragraphs: [
-        "Links to Zenox Academy, Diorite Innovation, AI Community in Nepal, LinkedIn and GitHub lead to sites with their own privacy policies.",
+        "Links to Zenox Academy, Diorite Innovation, AI Community in Nepal, LinkedIn, GitHub, Medium, Instagram and Facebook lead to sites with their own privacy policies.",
       ],
     },
     {

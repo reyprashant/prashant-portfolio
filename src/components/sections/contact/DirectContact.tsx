@@ -1,6 +1,6 @@
 /**
- * DirectContact: LinkedIn and location are always shown. Email and phone
- * appear only when configured (plan 12.1).
+ * DirectContact: personal and work email, LinkedIn, the other social
+ * profiles and location. Phone appears only when configured.
  */
 import { TextLink } from "@/components/ui/TextLink";
 import { directContact } from "@/data/contact";
@@ -9,14 +9,20 @@ import { site } from "@/data/site";
 export function DirectContact() {
   const rows: Array<{ label: string; value: React.ReactNode }> = [];
 
-  if (site.contact.email) {
-    rows.push({
-      label: directContact.labels.email,
-      value: (
-        <TextLink href={`mailto:${site.contact.email}`}>{site.contact.email}</TextLink>
-      ),
-    });
-  }
+  rows.push({
+    label: directContact.labels.email,
+    value: (
+      <TextLink href={`mailto:${site.contact.email}`}>{site.contact.email}</TextLink>
+    ),
+  });
+  rows.push({
+    label: directContact.labels.workEmail,
+    value: (
+      <TextLink href={`mailto:${site.contact.workEmail}`}>
+        {site.contact.workEmail}
+      </TextLink>
+    ),
+  });
   if (site.contact.phone) {
     rows.push({
       label: directContact.labels.phone,
@@ -33,6 +39,20 @@ export function DirectContact() {
       <TextLink href={site.contact.linkedin} external>
         {site.contact.linkedinLabel}
       </TextLink>
+    ),
+  });
+  rows.push({
+    label: directContact.labels.elsewhere,
+    value: (
+      <span className="flex flex-wrap gap-x-5 gap-y-1">
+        {site.social
+          .filter((s) => s.label !== "LinkedIn")
+          .map((s) => (
+            <TextLink key={s.href} href={s.href} external>
+              {s.label}
+            </TextLink>
+          ))}
+      </span>
     ),
   });
   rows.push({ label: directContact.labels.location, value: site.location });
