@@ -1,6 +1,6 @@
 # Content from the CMS
 
-Since December 2026 the site's content is edited in a Django CMS, [reyprashant/prashant-portfolio-cms](https://github.com/reyprashant/prashant-portfolio-cms), at `cms.prashantadhikari.com/admin/`. This app renders it. The CMS repository's `documentation/` covers editing, the API and running the CMS; this page covers the frontend side.
+Since December 2026 the site's content is edited in a Django CMS, [reyprashant/prashant-portfolio-cms](https://github.com/reyprashant/prashant-portfolio-cms), at `prashantadhikari.com/admin/`. This app renders it. The CMS repository's `documentation/` covers editing, the API and running the CMS; this page covers the frontend side.
 
 ## How it works
 
@@ -24,6 +24,14 @@ scripts/cms/export-seed.ts   one-off export of src/data and the MDX posts into t
 - **Blog.** With the CMS connected, posts and their HTML (Markdown rendered by the CMS) come from `/api/v1/posts/`. Without it, the MDX files in `src/content/blog` are used.
 - **Contact form.** When `CMS_URL` and `CMS_API_TOKEN` are set, each accepted message is stored in the CMS admin (Contact > Contact submissions), and also emailed if Resend is configured. The form shows success when at least one worked. With only the CMS configured, the form is enabled in production.
 
+## The admin at /admin
+
+The admin is at **prashantadhikari.com/admin/**.
+
+- **Production:** nginx sends `/admin/`, `/static/`, `/media/` and `/api/v1/` to the CMS before Next.js sees them. The snippet is `deploy/nginx-admin-locations.conf` in the CMS repository.
+- **Local development:** the CMS runs on another origin (`http://127.0.0.1:8055`), so `next.config.ts` forwards the same paths with rewrites, and `localhost:3000/admin/` works too.
+- **No loop:** the rewrites switch off when `CMS_URL` is the site's own origin.
+
 ## Not in the CMS
 
 These are part of the interface and change with the code, not the content:
@@ -37,7 +45,7 @@ These are part of the interface and change with the code, not the content:
 
 | Variable | When | Meaning |
 | --- | --- | --- |
-| `CMS_URL` | build and runtime | CMS origin, e.g. `https://cms.prashantadhikari.com`. Empty: built-in content. At build time it also allows images from that host's `/media/` through `next/image`. |
+| `CMS_URL` | build and runtime | CMS origin: `https://prashantadhikari.com` in production (nginx routes /admin/, /static/, /media/ and /api/v1/ to the CMS), `http://127.0.0.1:8055` locally. Empty: built-in content. At build time it also allows images from that host's `/media/` through `next/image`. |
 | `CMS_API_TOKEN` | runtime | Same value as `CMS_API_TOKEN` in the CMS. Lets the contact form store messages. |
 | `CMS_REVALIDATE_SECRET` | runtime | Same value as `FRONTEND_REVALIDATE_SECRET` in the CMS. Authorises `POST /api/revalidate`. |
 

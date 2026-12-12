@@ -31,6 +31,16 @@ const securityHeaders = [
 const cmsUrl = process.env.CMS_URL ? new URL(process.env.CMS_URL) : null;
 const cmsIsLocal = cmsUrl ? /^(localhost|127\.0\.0\.1)$/.test(cmsUrl.hostname) : false;
 
+/**
+ * The admin lives at <site>/admin/. In production nginx sends /admin/,
+ * /static/, /media/ and /api/v1/ to the CMS before Next.js sees them. When the
+ * CMS runs on another origin (local development: http://127.0.0.1:8055),
+ * Next.js forwards those paths itself, so localhost:3000/admin/ works too.
+ * Never when the CMS origin is the site's own, which would loop.
+ */
+const siteOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://prashantadhikari.com").origin;
+const proxyAdmin = Boolean(cmsUrl && cmsUrl.origin !== siteOrigin);
+
 const nextConfig: NextConfig = {
   // Emits .next/standalone with a minimal server.js and only the traced
   // node_modules, which the Dockerfile copies into the runtime image.
@@ -70,6 +80,18 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/index", destination: "/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
+    ];
+  },
+
+  async rewrites() {
+    if (!proxyAdmin || !cmsUrl) return [];
+    const cms = cmsUrl.origin;
+    return [
+      { source: "/admin", destination: `${cms}/admin/` },
+      // Next.js strips trailing slashes; every Django admin URL ends in one.
+      { source: "/admin/:path*", destination: `${cms}/admin/:path*/` },
+      { source: "/static/:path*", destination: `${cms}/static/:path*` },
+      { source: "/media/:path*", destination: `${cms}/media/:path*` },
     ];
   },
 

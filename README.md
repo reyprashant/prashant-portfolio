@@ -3,7 +3,7 @@
 Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Motion for React.
 Build contract and decisions: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 Content is edited in the Django CMS [prashant-portfolio-cms](https://github.com/reyprashant/prashant-portfolio-cms)
-(admin at `cms.prashantadhikari.com/admin/`). This app reads it through the CMS API and falls back to the
+(admin at `prashantadhikari.com/admin/`). This app reads it through the CMS API and falls back to the
 built-in `src/data` content when the CMS is not configured or unreachable. See [docs/CMS.md](docs/CMS.md).
 
 ## Editing content

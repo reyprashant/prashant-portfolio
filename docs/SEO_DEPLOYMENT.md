@@ -80,6 +80,9 @@ server {
     ssl_certificate     /etc/letsencrypt/live/prashantadhikari.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/prashantadhikari.com/privkey.pem;
 
+    # CMS admin at /admin/ (and /static/, /media/, /api/v1/): paste the blocks from
+    # deploy/nginx-admin-locations.conf in the prashant-portfolio-cms repository here.
+
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;

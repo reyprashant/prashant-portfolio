@@ -12,7 +12,8 @@ import { absoluteUrl } from "@/lib/metadata";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/" }],
+    // The CMS admin (/admin/, served by Django) is never for search engines.
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin/"] }],
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

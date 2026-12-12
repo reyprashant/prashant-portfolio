@@ -69,7 +69,8 @@ export const serverEnv = {
   showDraftPosts: read("SHOW_DRAFT_POSTS") === "true",
   /**
    * Django CMS (github.com/reyprashant/prashant-portfolio-cms), origin without
-   * a trailing slash, e.g. https://cms.prashantadhikari.com. Empty: the site
+   * a trailing slash: https://prashantadhikari.com in production (nginx routes
+   * /api/v1/ and /media/ to it), http://127.0.0.1:8055 locally. Empty: the site
    * uses the built-in content in src/data. See docs/CMS.md.
    */
   cmsUrl: read("CMS_URL").replace(/\/+$/, ""),
