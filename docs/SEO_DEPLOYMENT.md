@@ -14,8 +14,8 @@ Do the steps in order. Steps 1 to 3 fix production; the rest connect accounts.
 # (The code now falls back to https://prashantadhikari.com, but set it anyway.)
 NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com
 
-# Google Analytics 4 measurement ID, from step 5. Leave empty to keep analytics off.
-NEXT_PUBLIC_GA_MEASUREMENT_ID=
+# Google Analytics 4. Docker builds default to G-XYF47VX7J9; set empty to turn off.
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XYF47VX7J9
 
 # Shown on /contact and in Person schema when set.
 NEXT_PUBLIC_CONTACT_EMAIL=
@@ -153,15 +153,17 @@ used for this audit has **no access** to it.
 
 ## 5. Google Analytics 4
 
-1. https://analytics.google.com → *Admin → Create → Property* ("Prashant
-   Adhikari", time zone Asia/Kathmandu) → *Web stream* →
-   `https://prashantadhikari.com`.
+1. Done: property `G-XYF47VX7J9` exists, reached through the Google tag in
+   container `GTM-WB5W8DDB`. The site loads the G- ID directly with gtag.js
+   after consent. Do **not** also paste the GTM snippet into the site: both
+   would fire and every page view would count twice. If you later add
+   non-GA tags in GTM, switch the site to GTM instead of gtag, not both.
 2. Keep *Enhanced measurement* on, including *Page changes based on browser
    history events* (this records App Router navigations). Do not add a
    manual page_view.
 3. *Admin → Data collection*: leave Google signals **off**. *Data
    retention*: 14 months.
-4. Copy the `G-XXXXXXXXXX` ID into `NEXT_PUBLIC_GA_MEASUREMENT_ID` and rebuild.
+4. Docker builds use `G-XYF47VX7J9` by default (Dockerfile and compose).
 5. Verify: open the site, choose *Accept* in the banner, and watch *Reports →
    Realtime*. Click the LinkedIn link in the footer; `linkedin_click` should
    appear within a minute.

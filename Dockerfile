@@ -30,7 +30,8 @@ COPY . .
 
 # Public values compiled into the build. Override with --build-arg.
 ARG NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com
-ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=
+# GA4 property (via the GTM-WB5W8DDB Google tag). Consent-gated in the app.
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XYF47VX7J9
 ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ARG NEXT_PUBLIC_CONTACT_PHONE=

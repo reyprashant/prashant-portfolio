@@ -59,8 +59,8 @@ was connected. Priorities are judgement: branded queries first.
 | Google Search Console | Requires you | TXT record exists; Arc's Google account has no access. Steps in deployment doc §4 |
 | XML sitemap | Implemented, awaiting deploy | 9 URLs, https, content lastmod, no redirects or 404s |
 | robots.txt | Implemented, awaiting deploy | Allows all, advertises the https sitemap |
-| Google Analytics 4 | Implemented, requires GA4 ID | Loads only after consent; tested with a placeholder ID |
-| Conversion tracking | Implemented, requires GA4 ID | generate_lead, email/phone/LinkedIn/GitHub clicks, cv_download; no PII |
+| Google Analytics 4 | Implemented, awaiting deploy | G-XYF47VX7J9 (from GTM-WB5W8DDB), loads only after consent |
+| Conversion tracking | Implemented, awaiting deploy | generate_lead, email/phone/LinkedIn/GitHub clicks, cv_download; no PII |
 | Mobile testing | Completed and verified (local) | 360, 390, 768, 1024, 1440px across 8 pages; Pixel 7 suite |
 | PageSpeed / Lighthouse | Completed (local), production re-run pending | Section D |
 | Metadata | Implemented, awaiting deploy | Unique titles and descriptions (140 to 160 chars), OG, Twitter, robots |
