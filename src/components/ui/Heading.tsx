@@ -8,7 +8,8 @@ type HeadingProps = {
   lines: readonly string[];
   /** Index of the line shown in the accent colour. Omit for none. */
   accentLine?: number;
-  as?: "h1" | "h2" | "h3";
+  /** "p" keeps the display styling without adding to the heading outline. */
+  as?: "h1" | "h2" | "h3" | "p";
   size?: "display-1" | "display-2";
   className?: string;
   id?: string;

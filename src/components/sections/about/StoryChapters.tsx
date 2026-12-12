@@ -7,12 +7,13 @@ import { Section } from "@/components/layout/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { chapters } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 import { cn } from "@/lib/cn";
 
-export function StoryChapters() {
+export async function StoryChapters() {
+  const chapters = (await getContent()).about.chapters;
   return (
-    <Section surface="white" id="story">
+    <Section cmsEdit="about.chapters" surface="white" id="story">
       <Container className="flex flex-col gap-20 lg:gap-28">
         {chapters.map((chapter, index) => {
           const flip = index % 2 === 1;
@@ -27,6 +28,8 @@ export function StoryChapters() {
                 <SmartImage
                   asset={chapter.image}
                   sizes="(min-width: 1100px) 620px, (min-width: 768px) 50vw, 100vw"
+                  // The first chapter photo is the mobile LCP element.
+                  preload={index === 0}
                 />
               </div>
               <div className={cn("flex flex-col", flip && "md:order-1")}>

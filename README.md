@@ -2,7 +2,16 @@
 
 Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Motion for React.
 Build contract and decisions: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-Content source of truth: `context/PORTFOLIO_BRIEF.md`.
+Content is edited in the Django CMS [prashant-portfolio-cms](https://github.com/reyprashant/prashant-portfolio-cms)
+(admin at `prashantadhikari.com/admin/`). This app reads it through the CMS API and falls back to the
+built-in `src/data` content when the CMS is not configured or unreachable. See [docs/CMS.md](docs/CMS.md).
+
+## Editing content
+
+With the CMS connected, edit everything in its admin: profile, page SEO, section headings, every list, images,
+blog posts, and contact messages. Changes appear within seconds. The sections below describe the built-in
+content in `src/data`. It is the fallback, and it is what runs when `CMS_URL` is empty (local development,
+tests).
 
 ## Run
 
@@ -29,7 +38,8 @@ npm run dev                  # http://localhost:3000
 
 ## Where things live
 
-- `src/data/` holds every word of copy and every fact. Components contain no prose.
+- `src/lib/cms/` loads the content: `getContent()` returns the CMS content, or `src/data` as fallback. Components read from it and contain no prose.
+- `src/data/` holds the built-in copy and facts (fallback and CMS seed).
 - `src/data/images.ts` holds every image. Swap a photo by editing one entry (see the file header).
 - `src/app/globals.css` holds every design token and the type scale.
 - `src/components/ui` are primitives, `src/components/layout` the shell, `src/components/sections` the page sections.

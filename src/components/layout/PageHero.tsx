@@ -17,6 +17,8 @@ type PageHeroProps = {
   accentLine?: number;
   intro: string;
   image?: ImageAsset;
+  /** CMS page-editor block id for edit mode, e.g. "work.hero". */
+  cmsEdit?: string;
 };
 
 export function PageHero({
@@ -26,9 +28,14 @@ export function PageHero({
   accentLine,
   intro,
   image,
+  cmsEdit,
 }: PageHeroProps) {
   return (
-    <Section surface="black" ariaLabel={`${breadcrumb.label} introduction`}>
+    <Section
+      surface="black"
+      ariaLabel={`${breadcrumb.label} introduction`}
+      cmsEdit={cmsEdit}
+    >
       <Container className="flex flex-col gap-10">
         <Breadcrumbs items={[breadcrumb]} />
         <div className="max-w-3xl">
@@ -43,7 +50,9 @@ export function PageHero({
             className="mt-4 aspect-[16/9] md:aspect-[21/9]"
             fill
             preload
-            quality={75}
+            // 60 keeps the LCP download small on mobile; the photo is
+            // full-bleed under a dark section so artefacts are not visible.
+            quality={60}
           />
         )}
       </Container>

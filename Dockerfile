@@ -3,12 +3,13 @@
 # Production image for the portfolio (Next.js 16, standalone output).
 #
 #   docker build -t prashant-portfolio \
-#     --build-arg NEXT_PUBLIC_SITE_URL=https://example.com .
+#     --build-arg NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com .
 #   docker run -p 3000:3000 --env-file .env prashant-portfolio
 #
 # NEXT_PUBLIC_* values are baked into the static pages and client bundles at
 # build time, so they are passed as --build-arg. Server-only secrets (Resend,
-# Turnstile, CONTACT_*) are read at runtime and are passed with --env-file.
+# Turnstile, CONTACT_*, CMS_API_TOKEN, CMS_REVALIDATE_SECRET) are read at runtime and
+# are passed with --env-file. CMS_URL is needed at build time (build arg) and at runtime.
 # See .env.example for the full list.
 
 ARG NODE_VERSION=24
@@ -29,13 +30,17 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Public values compiled into the build. Override with --build-arg.
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
-ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=
+ARG NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com
+# GA4 property (via the GTM-WB5W8DDB Google tag). Consent-gated in the app.
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XYF47VX7J9
 ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ARG NEXT_PUBLIC_CONTACT_PHONE=
 ARG TURNSTILE_SITE_KEY=
 ARG SHOW_DRAFT_POSTS=
+# Django CMS origin. At build time it allows CMS-hosted images and prerenders pages with CMS content;
+# if the CMS is unreachable during the build, pages are built with the built-in content and refresh later.
+ARG CMS_URL=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
     NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=$NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION \
@@ -43,6 +48,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_CONTACT_PHONE=$NEXT_PUBLIC_CONTACT_PHONE \
     TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY \
     SHOW_DRAFT_POSTS=$SHOW_DRAFT_POSTS \
+    CMS_URL=$CMS_URL \
     NEXT_TELEMETRY_DISABLED=1 \
     NODE_ENV=production
 
@@ -64,9 +70,9 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-# Read from disk at runtime (process.cwd()): blog post list and OG image fonts.
+# Read from disk at runtime (process.cwd()): blog post list, OG fonts and photo.
 COPY --from=builder --chown=nextjs:nodejs /app/src/content/blog ./src/content/blog
-COPY --from=builder --chown=nextjs:nodejs /app/src/assets/fonts ./src/assets/fonts
+COPY --from=builder --chown=nextjs:nodejs /app/src/assets ./src/assets
 
 # The image optimiser writes its cache here; keep it writable for the app user.
 RUN mkdir -p .next/cache/images && chown -R nextjs:nodejs .next/cache

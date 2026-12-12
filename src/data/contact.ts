@@ -41,7 +41,7 @@ export const contactForm = {
   devNotice:
     "Email delivery is not configured in this environment. Submissions are logged to the server console only.",
   privacyNote:
-    "Your message is emailed to me and not stored anywhere else. See the privacy policy.",
+    "Your message goes only to me: to my inbox and my site's private admin. See the privacy policy.",
 };
 
 export const directContact = {
@@ -49,6 +49,8 @@ export const directContact = {
   intro: "Prefer to reach out directly?",
   labels: {
     email: "Email",
+    workEmail: "Work email",
+    social: "Social",
     phone: "Phone or WhatsApp",
     linkedin: "LinkedIn",
     location: "Location",

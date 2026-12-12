@@ -11,12 +11,18 @@ type PostListProps = {
   posts: Post[];
   /** Heading level for each title: h2 on the index, h3 under a section heading. */
   headingLevel?: "h2" | "h3";
+  /** Load the first cover eagerly when the list sits above the fold (blog index LCP). */
+  preloadFirst?: boolean;
 };
 
-export function PostList({ posts, headingLevel: HeadingTag = "h2" }: PostListProps) {
+export function PostList({
+  posts,
+  headingLevel: HeadingTag = "h2",
+  preloadFirst = false,
+}: PostListProps) {
   return (
     <ul className="border-b border-line">
-      {posts.map((post) => (
+      {posts.map((post, index) => (
         <li key={post.slug}>
           <article className="grid grid-cols-1 gap-5 border-t border-line py-8 md:grid-cols-[260px_1fr] md:gap-10">
             <div className="flex flex-col gap-4">
@@ -29,6 +35,7 @@ export function PostList({ posts, headingLevel: HeadingTag = "h2" }: PostListPro
                     fill
                     hideBadge
                     quality={60}
+                    preload={preloadFirst && index === 0}
                   />
                 </Link>
               )}
@@ -53,7 +60,9 @@ export function PostList({ posts, headingLevel: HeadingTag = "h2" }: PostListPro
                   {post.title}
                 </Link>
               </HeadingTag>
-              <p className="type-body mt-3 max-w-prose text-fg-muted">{post.description}</p>
+              <p className="type-body mt-3 max-w-prose text-fg-muted">
+                {post.description}
+              </p>
               {post.tags && post.tags.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
                   {post.tags.map((tag) => (

@@ -1,39 +1,38 @@
 /**
  * sitemap.xml built from src/data/seo.ts plus every published blog post.
+ *
+ * Only canonical, indexable 200 URLs belong here: no redirects (/events,
+ * /notes), no 404 page. lastmod is the content date recorded in seo.ts or the
+ * post's own date, never the build time. changefreq and priority are omitted
+ * because Google ignores both.
  */
 import type { MetadataRoute } from "next";
-import { seoPages } from "@/data/seo";
-import { getAllPosts } from "@/lib/blog";
+import { getContent } from "@/lib/cms/content";
+import { listPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/metadata";
 
-const lastModified = new Date("2026-11-01");
-
-const priorities: Record<keyof typeof seoPages, number> = {
-  home: 1,
-  about: 0.9,
-  work: 0.8,
-  community: 0.8,
-  blog: 0.7,
-  contact: 0.7,
-  privacy: 0.2,
-};
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages: MetadataRoute.Sitemap = (
-    Object.keys(seoPages) as Array<keyof typeof seoPages>
-  ).map((key) => ({
-    url: absoluteUrl(seoPages[key].path),
-    lastModified,
-    changeFrequency: key === "privacy" ? "yearly" : "monthly",
-    priority: priorities[key],
+  const [posts, { seo: seoPages }] = await Promise.all([listPosts(), getContent()]);
+
+  const pages: MetadataRoute.Sitemap = Object.values(seoPages).map((page) => ({
+    url: absoluteUrl(page.path),
+    lastModified: new Date(page.updated),
   }));
 
-  const posts: MetadataRoute.Sitemap = (await getAllPosts()).map((post) => ({
+  // The blog index changes whenever a post is added or updated.
+  const newestPost = posts
+    .map((post) => post.updated ?? post.date)
+    .sort()
+    .at(-1);
+  const blogIndex = pages.find((p) => p.url === absoluteUrl(seoPages.blog.path));
+  if (blogIndex && newestPost && new Date(newestPost) > new Date(seoPages.blog.updated)) {
+    blogIndex.lastModified = new Date(newestPost);
+  }
+
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
     lastModified: new Date(post.updated ?? post.date),
-    changeFrequency: "yearly",
-    priority: 0.6,
   }));
 
-  return [...pages, ...posts];
+  return [...pages, ...postEntries];
 }

@@ -6,16 +6,19 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
-import { notFoundContent } from "@/data/notFound";
+import { notFoundContent as staticNotFound } from "@/data/notFound";
+import { getContent } from "@/lib/cms/content";
 
 export const metadata: Metadata = {
-  title: notFoundContent.title,
+  title: staticNotFound.title,
   robots: { index: false, follow: false },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const notFoundContent = (await getContent()).notFound;
   return (
     <Section
+      cmsEdit="site.notFound"
       surface="black"
       className="flex min-h-[calc(100svh-var(--header-h))] items-center"
     >

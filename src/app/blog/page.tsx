@@ -10,30 +10,34 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { blogCta, blogEmpty, blogHero } from "@/data/blog";
-import { seoPages } from "@/data/seo";
-import { getAllPosts } from "@/lib/blog";
 import { buildMetadata } from "@/lib/metadata";
+import { getContent } from "@/lib/cms/content";
+import { listPosts } from "@/lib/posts";
 
-export const metadata: Metadata = buildMetadata("blog");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("blog");
+}
 
 export default async function BlogPage() {
-  const posts = await getAllPosts();
+  const { seo: seoPages, blog } = await getContent();
+  const { hero: blogHero, empty: blogEmpty, cta: blogCta } = blog;
+  const posts = await listPosts();
 
   return (
     <>
       <PageHero
+        cmsEdit="blog.hero"
         breadcrumb={{ label: seoPages.blog.label, href: seoPages.blog.path }}
         eyebrow={blogHero.eyebrow}
         lines={blogHero.headingLines}
         accentLine={blogHero.accentLine}
         intro={blogHero.intro}
       />
-      <Section surface="white" ariaLabel="Posts">
+      <Section cmsEdit="blog.posts" surface="white" ariaLabel="Posts">
         <Container>
           {posts.length > 0 ? (
             <Reveal>
-              <PostList posts={posts} />
+              <PostList posts={posts} preloadFirst />
             </Reveal>
           ) : (
             <Reveal className="flex max-w-prose flex-col items-start gap-6">
@@ -46,7 +50,7 @@ export default async function BlogPage() {
           )}
         </Container>
       </Section>
-      <CtaBand {...blogCta} />
+      <CtaBand cmsEdit="blog.cta" {...blogCta} />
     </>
   );
 }

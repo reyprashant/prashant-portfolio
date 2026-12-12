@@ -9,15 +9,16 @@
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { HeroImage } from "@/components/sections/home/HeroImage";
 import { TextLink } from "@/components/ui/TextLink";
-import { hero } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function Hero() {
+export async function Hero() {
+  const hero = (await getContent()).home.hero;
   return (
     <Section
+      cmsEdit="home.hero"
       surface="black"
       padded={false}
       className="relative overflow-hidden"
@@ -33,9 +34,14 @@ export function Hero() {
 
       <Container className="relative flex min-h-0 flex-col justify-end pt-10 pb-12 md:min-h-[min(100svh-var(--header-h),920px)] md:pt-24 md:pb-20">
         <div className="max-w-2xl">
-          <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
+          {/*
+            The H1 names the person and role for search and screen readers;
+            it is styled as the small eyebrow line. The large creative
+            headline below is a tagline, so it is a paragraph.
+          */}
+          <h1 className="type-eyebrow mb-6 text-fg-eyebrow">{hero.title}</h1>
           <Heading
-            as="h1"
+            as="p"
             size="display-1"
             lines={hero.headingLines}
             accentLine={hero.accentLine}

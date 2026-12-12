@@ -6,16 +6,23 @@
  * WOFF2 files at build time, subsets to Latin and sets font-display: swap.
  */
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Bebas_Neue, Manrope } from "next/font/google";
+import { EditMode } from "@/components/cms/EditMode";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { seoPages } from "@/data/seo";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/cms/content";
 import { publicEnv, siteUrl } from "@/lib/env";
-import { aicnSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/schema";
+import {
+  aicnSchema,
+  dioriteSchema,
+  organizationSchema,
+  personSchema,
+  websiteSchema,
+} from "@/lib/schema";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -32,27 +39,41 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: seoPages.home.title,
-    template: `%s | ${site.name}`,
-  },
-  description: seoPages.home.description,
-  applicationName: site.name,
-  authors: [{ name: site.name, url: siteUrl }],
-  creator: site.name,
-  robots: { index: true, follow: true },
-  openGraph: {
-    siteName: site.name,
-    locale: "en_GB",
-    type: "website",
-  },
-  twitter: { card: "summary_large_image" },
-  ...(publicEnv.googleSiteVerification
-    ? { verification: { google: publicEnv.googleSiteVerification } }
-    : {}),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo, site } = await getContent();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: seo.home.title,
+      template: `%s | ${site.name}`,
+    },
+    description: seo.home.description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: siteUrl }],
+    creator: site.name,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    openGraph: {
+      siteName: site.name,
+      locale: "en_GB",
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+    formatDetection: { telephone: false, email: false, address: false },
+    ...(publicEnv.googleSiteVerification
+      ? { verification: { google: publicEnv.googleSiteVerification } }
+      : {}),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#000000",
@@ -60,7 +81,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const content = await getContent();
+  const { site } = content;
   return (
     <html lang="en" className={`${bebas.variable} ${manrope.variable}`}>
       <body className="surface-black flex min-h-svh flex-col">
@@ -70,10 +93,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Suspense fallback={null}>
+          <EditMode />
+        </Suspense>
         <JsonLd
-          data={[personSchema(), organizationSchema(), aicnSchema(), websiteSchema()]}
+          data={[
+            personSchema(site, content.home.hero.imageMobile),
+            websiteSchema(site),
+            dioriteSchema(site),
+            organizationSchema(site),
+            aicnSchema(site),
+          ]}
         />
-        <GoogleAnalytics />
+        {publicEnv.gaMeasurementId && (
+          <GoogleAnalytics measurementId={publicEnv.gaMeasurementId} />
+        )}
       </body>
     </html>
   );

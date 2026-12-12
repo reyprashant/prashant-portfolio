@@ -2,7 +2,7 @@
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
 
 export const alt =
-  "Prashant Adhikari, project manager and founder of Zenox Academy, Pokhara";
+  "Prashant Adhikari, Technical Project Manager and Founder and CEO of Zenox Academy, Pokhara, Nepal";
 export const size = ogSize;
 export const contentType = ogContentType;
 
@@ -11,5 +11,6 @@ export default function Image() {
     lines: ["BUILDING POKHARA'S", "NEXT BUILDERS."],
     accentLine: 1,
     eyebrow: "Pokhara, Nepal",
+    photo: true,
   });
 }

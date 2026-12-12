@@ -24,7 +24,7 @@ export function Breadcrumbs({ items }: { items: Breadcrumb[] }) {
               ) : (
                 <Link
                   href={item.href}
-                  className="underline decoration-fg/40 underline-offset-4 transition-colors duration-(--duration-fast) hover:text-highlight"
+                  className="inline-flex min-h-6 items-center underline decoration-fg/40 underline-offset-4 transition-colors duration-(--duration-fast) hover:text-highlight"
                 >
                   {item.label}
                 </Link>

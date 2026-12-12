@@ -9,7 +9,7 @@ import { SectionHead } from "@/components/layout/SectionHead";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { organisations } from "@/data/organisations";
+import { getContent } from "@/lib/cms/content";
 import type { Organisation } from "@/types/content";
 
 function Tile({ name, role, dates, kind, href, logo }: Organisation) {
@@ -24,7 +24,7 @@ function Tile({ name, role, dates, kind, href, logo }: Organisation) {
           hideBadge
         />
       ) : (
-        <p className="font-display mt-4 text-[26px] leading-none tracking-[-0.01em] text-fg uppercase md:text-[30px]">
+        <p className="mt-4 font-display text-[26px] leading-none tracking-[-0.01em] text-fg uppercase md:text-[30px]">
           {name}
         </p>
       )}
@@ -53,9 +53,10 @@ function Tile({ name, role, dates, kind, href, logo }: Organisation) {
   return <div className="flex h-full flex-col border-t border-line pt-5">{body}</div>;
 }
 
-export function Organisations() {
+export async function Organisations() {
+  const organisations = (await getContent()).home.organisations;
   return (
-    <Section surface="white" id="organisations">
+    <Section cmsEdit="home.organisations" surface="white" id="organisations">
       <Container>
         <Reveal>
           <SectionHead

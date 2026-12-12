@@ -7,16 +7,26 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { PageHero } from "@/components/layout/PageHero";
 import { EventsList } from "@/components/sections/community/EventsList";
 import { RoleList } from "@/components/sections/work/RoleList";
-import { communityCta, communityHero, currentRoles, pastRoles } from "@/data/community";
-import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
+import { getContent } from "@/lib/cms/content";
 
-export const metadata: Metadata = buildMetadata("community");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("community");
+}
 
-export default function CommunityPage() {
+export default async function CommunityPage() {
+  const content = await getContent();
+  const seoPages = content.seo;
+  const {
+    hero: communityHero,
+    currentRoles,
+    pastRoles,
+    cta: communityCta,
+  } = content.community;
   return (
     <>
       <PageHero
+        cmsEdit="community.hero"
         breadcrumb={{ label: seoPages.community.label, href: seoPages.community.path }}
         eyebrow={communityHero.eyebrow}
         lines={communityHero.headingLines}
@@ -25,6 +35,7 @@ export default function CommunityPage() {
         image={communityHero.image}
       />
       <RoleList
+        cmsEdit="community.currentRoles"
         id="current"
         surface="white"
         eyebrow={currentRoles.eyebrow}
@@ -32,6 +43,7 @@ export default function CommunityPage() {
         items={currentRoles.items}
       />
       <RoleList
+        cmsEdit="community.pastRoles"
         id="past"
         surface="grey"
         eyebrow={pastRoles.eyebrow}
@@ -39,7 +51,7 @@ export default function CommunityPage() {
         items={pastRoles.items}
       />
       <EventsList />
-      <CtaBand {...communityCta} />
+      <CtaBand cmsEdit="community.cta" {...communityCta} />
     </>
   );
 }

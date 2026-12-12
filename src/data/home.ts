@@ -8,12 +8,13 @@ import { images } from "@/data/images";
 import type { Cta, FeatureCardContent, Pillar, Programme, Stat } from "@/types/content";
 
 export const hero = {
-  eyebrow: "Founder, Project Manager, Community Organiser",
+  /** The page's H1, rendered in the eyebrow style above the tagline. */
+  title: "Prashant Adhikari, Technical Project Manager and Tech Entrepreneur",
   headingLines: ["BUILDING POKHARA'S", "NEXT BUILDERS."] as const,
   /** Index of the line rendered in the accent colour. */
   accentLine: 1,
   subline:
-    "I'm Prashant Adhikari. I run tech programmes, events and teams in Pokhara, and I founded Zenox Academy to help learners build skills that get them hired.",
+    "I'm Prashant Adhikari, Technical Project Manager at Diorite Innovation in Pokhara, Nepal. I run tech programmes, events and teams, and I founded Zenox Academy to help learners build skills that get them hired.",
   primary: { label: "Work with me", href: "/contact" } satisfies Cta,
   secondary: { label: "Read my story", href: "/about" } satisfies Cta,
   imageDesktop: images.heroPortraitDesktop,
@@ -27,7 +28,10 @@ export const hero = {
  */
 export const stats: Stat[] = [
   { value: "150+", label: "events organised and planned" },
-  { value: "8,000+", label: "students mentored, directly or through dedicated programmes" },
+  {
+    value: "8,000+",
+    label: "students mentored, directly or through dedicated programmes",
+  },
   { value: "20+", label: "projects shipped as Technical Project Manager" },
   { value: "50+", label: "job and internship placements created in Pokhara" },
 ];
@@ -164,7 +168,7 @@ export const communityBand = {
   pillars: [
     {
       title: "Hackathons.",
-      body: "Regional Lead Organizer of the Pokhara Grandest Hackathon, a 3-day hackathon and project showcase. Organizer of CodeFest 2025, a national-level hackathon.",
+      body: "Regional Lead Organizer of the Pokhara Grandest Hackathon, a 3-day hackathon and project showcase. Organizer of CodeFest 2025 and CodeFest 2026, national-level hackathons, and Execution Lead on the 2026 Central Execution Committee.",
     },
     {
       title: "Communities.",
@@ -182,7 +186,7 @@ export const communityBand = {
 export const zenoxFeature = {
   eyebrow: "What I'm building",
   headingLines: ["ZENOX", "ACADEMY."] as const,
-  body: "Zenox Academy is the cohort-based technology school I founded in Pokhara. Small, mentor-led groups learn by building real projects, online and in person.",
+  body: "Zenox Academy is the cohort-based IT training school I founded in Pokhara. Small, mentor-led groups learn by building real projects, online and in person.",
   /** Confirmed on zenoxacademy.com, 31 Oct 2026. Update when dates change. */
   programmesLine:
     "Current cohorts include DevOps and CloudOps (starts 22 December 2026) and the AI/ML Micro Degree (starts 12 January 2027).",

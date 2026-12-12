@@ -9,12 +9,21 @@
  *   3. rate limit per IP: 5 per 15 minutes
  *   4. optional Turnstile verification when keys are configured
  *   5. Zod validation: field-level errors returned to the form
- *   6. deliver via Resend, or log in development when not configured
+ *   6. deliver: store in the CMS admin and/or email via Resend (whichever is
+ *      configured; success when at least one worked), or log in development
  */
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { contactForm } from "@/data/contact";
-import { isContactLogMode, isTurnstileEnabled, serverEnv } from "@/lib/env";
+import { storeContactMessage } from "@/lib/cms/contact";
+import {
+  isContactDeliveryConfigured,
+  isContactLogMode,
+  isProduction,
+  isTurnstileEnabled,
+  serverEnv,
+  siteUrl,
+} from "@/lib/env";
 import {
   contactSchema,
   type ContactField,
@@ -40,10 +49,17 @@ function echoValues(formData: FormData): ContactFormState["values"] {
   };
 }
 
+/**
+ * Client IP for rate limiting. nginx appends the connecting address to
+ * X-Forwarded-For ($proxy_add_x_forwarded_for), so the LAST entry is the one
+ * the proxy saw; earlier entries are whatever the client sent and can be
+ * forged to dodge the limit.
+ */
 async function clientIp(): Promise<string> {
   const h = await headers();
   const forwarded = h.get("x-forwarded-for");
-  return (forwarded?.split(",")[0] ?? h.get("x-real-ip") ?? "unknown").trim();
+  const last = forwarded?.split(",").at(-1)?.trim();
+  return last || h.get("x-real-ip")?.trim() || "unknown";
 }
 
 async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
@@ -52,13 +68,25 @@ async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
     response: token,
     remoteip: ip,
   });
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body,
-  });
-  if (!res.ok) return false;
-  const json = (await res.json()) as { success?: boolean };
-  return json.success === true;
+  if (!token) return false;
+  try {
+    // siteverify rejects a token that was already redeemed
+    // ("timeout-or-duplicate"), which is the replay protection.
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return false;
+    const json = (await res.json()) as { success?: boolean; hostname?: string };
+    if (json.success !== true) return false;
+    // Reject tokens minted for another site using the same key.
+    const expected = new URL(siteUrl).hostname;
+    return !json.hostname || json.hostname === expected || !isProduction;
+  } catch (error) {
+    console.error("[contact] turnstile verification failed", error);
+    return false;
+  }
 }
 
 export async function sendMessage(
@@ -135,6 +163,28 @@ export async function sendMessage(
     return { status: "success", message: contactForm.success };
   }
 
+  const [stored, emailed] = await Promise.all([
+    storeContactMessage(data, ip),
+    isContactDeliveryConfigured() ? sendEmail(data) : Promise.resolve(false),
+  ]);
+  if (stored || emailed) {
+    return { status: "success", message: contactForm.success };
+  }
+  return {
+    status: "error",
+    message: contactForm.genericError,
+    values: echoValues(formData),
+  };
+}
+
+/** Email the message with Resend. True when Resend accepted it. */
+async function sendEmail(data: {
+  name: string;
+  email: string;
+  organisation?: string;
+  topic: string;
+  message: string;
+}): Promise<boolean> {
   try {
     const resend = new Resend(serverEnv.resendApiKey);
     const result = await resend.emails.send({
@@ -153,19 +203,11 @@ export async function sendMessage(
     });
     if (result.error) {
       console.error("[contact] resend error", result.error);
-      return {
-        status: "error",
-        message: contactForm.genericError,
-        values: echoValues(formData),
-      };
+      return false;
     }
-    return { status: "success", message: contactForm.success };
+    return true;
   } catch (error) {
     console.error("[contact] delivery failed", error);
-    return {
-      status: "error",
-      message: contactForm.genericError,
-      values: echoValues(formData),
-    };
+    return false;
   }
 }

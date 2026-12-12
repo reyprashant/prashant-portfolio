@@ -103,6 +103,8 @@ export type PageSeo = {
   path: string;
   /** Short label used in the OG image and breadcrumbs. */
   label: string;
+  /** ISO date the page content last changed; becomes <lastmod> in sitemap.xml. */
+  updated: string;
 };
 
 /** Header navigation item. Children render as a dropdown on desktop and an indented list on mobile. */

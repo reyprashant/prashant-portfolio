@@ -15,7 +15,9 @@ import { WhatIDo } from "@/components/sections/home/WhatIDo";
 import { ZenoxFeature } from "@/components/sections/home/ZenoxFeature";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildMetadata("home");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("home");
+}
 
 export default function HomePage() {
   return (

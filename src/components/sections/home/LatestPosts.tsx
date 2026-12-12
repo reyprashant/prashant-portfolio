@@ -9,15 +9,16 @@ import { SectionHead } from "@/components/layout/SectionHead";
 import { PostList } from "@/components/blog/PostList";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { latestPosts } from "@/data/blog";
-import { getAllPosts } from "@/lib/blog";
+import { getContent } from "@/lib/cms/content";
+import { listPosts } from "@/lib/posts";
 
 export async function LatestPosts() {
-  const posts = (await getAllPosts()).slice(0, 3);
+  const posts = (await listPosts()).slice(0, 3);
+  const latestPosts = (await getContent()).blog.latestPosts;
   if (posts.length === 0) return null;
 
   return (
-    <Section surface="grey" id="blog">
+    <Section cmsEdit="home.latestPosts" surface="grey" id="blog">
       <Container>
         <Reveal>
           <SectionHead

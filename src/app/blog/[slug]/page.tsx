@@ -1,7 +1,8 @@
 /**
  * Blog post. Prerendered for every published slug; unknown slugs 404.
- * Metadata, canonical, Open Graph (type article) and Article JSON-LD come
- * from the post's meta export. Below the body: tags, a first-publication
+ * Posts come from the CMS (Markdown rendered to HTML there) or, without a
+ * CMS, from the MDX files (src/lib/posts.ts). Metadata, canonical, Open Graph
+ * (type article) and BlogPosting JSON-LD come from the post's fields. Below the body: tags, a first-publication
  * credit when the piece appeared elsewhere, a short author bio and links to
  * other posts.
  */
@@ -16,11 +17,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { TextLink } from "@/components/ui/TextLink";
-import { bios } from "@/data/about";
-import { blogCta, postFooter } from "@/data/blog";
-import { seoPages } from "@/data/seo";
-import { site } from "@/data/site";
-import { getAllPosts, getPost, getPostComponent, postStaticParams } from "@/lib/blog";
+import { getContent } from "@/lib/cms/content";
+import { findPost, getPostBody, listPosts, postParams } from "@/lib/posts";
 import { formatDate } from "@/lib/format";
 import { absoluteUrl } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
@@ -34,8 +32,8 @@ type Params = { slug: string };
  */
 export const ensureStatic = "navigation";
 
-export function generateStaticParams(): Params[] {
-  return postStaticParams();
+export function generateStaticParams(): Promise<Params[]> {
+  return postParams();
 }
 
 export async function generateMetadata({
@@ -44,14 +42,18 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await findPost(slug);
   if (!post) return { title: "Post not found", robots: { index: false } };
+  const { site } = await getContent();
+  const body = await getPostBody(slug);
 
   const url = absoluteUrl(`/blog/${post.slug}`);
+  // A post first published elsewhere can name that address as the original.
+  const canonical = body?.kind === "html" && body.canonicalUrl ? body.canonicalUrl : url;
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: url },
+    alternates: { canonical },
     openGraph: {
       type: "article",
       title: post.title,
@@ -73,18 +75,20 @@ export async function generateMetadata({
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const post = await getPost(slug);
-  if (!post) notFound();
+  const post = await findPost(slug);
+  const body = post ? await getPostBody(slug) : null;
+  if (!post || !body) notFound();
 
-  const Body = await getPostComponent(post.slug);
+  const { site, seo: seoPages, about, blog } = await getContent();
+  const { postFooter, cta: blogCta } = blog;
   const updated = post.updated && post.updated !== post.date ? post.updated : null;
-  const others = (await getAllPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
+  const others = (await listPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
   const origin = post.originallyPublished;
-  const shortBio = bios.items[0]?.text;
+  const shortBio = about.bios.items[0]?.text;
 
   return (
     <>
-      <JsonLd data={articleSchema(post)} />
+      <JsonLd data={articleSchema(site, post)} />
       <Section surface="black" ariaLabel="Post introduction">
         <Container className="flex flex-col gap-10">
           <Breadcrumbs
@@ -147,14 +151,24 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       <Section surface="white">
         <Container>
           <article className="prose-site mx-auto max-w-[68ch]">
-            <Body />
+            {body.kind === "mdx" ? (
+              <body.Component />
+            ) : (
+              // Markdown rendered by the CMS from admin-authored posts.
+              <div dangerouslySetInnerHTML={{ __html: body.html }} />
+            )}
             {origin?.note && (
-              <p className="type-small border-t border-line pt-6 text-fg-muted">{origin.note}</p>
+              <p className="type-small border-t border-line pt-6 text-fg-muted">
+                {origin.note}
+              </p>
             )}
           </article>
 
           {post.tags && post.tags.length > 0 && (
-            <ul className="mx-auto mt-12 flex max-w-[68ch] flex-wrap gap-2" aria-label="Tags">
+            <ul
+              className="mx-auto mt-12 flex max-w-[68ch] flex-wrap gap-2"
+              aria-label="Tags"
+            >
               {post.tags.map((tag) => (
                 <li
                   key={tag}
@@ -173,8 +187,12 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             <p className="type-eyebrow text-fg-eyebrow">About the author</p>
             {shortBio && <p className="type-body text-fg-muted">{shortBio}</p>}
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <TextLink href={postFooter.aboutLink.href}>{postFooter.aboutLink.label}</TextLink>
-              <TextLink href={postFooter.backLink.href}>{postFooter.backLink.label}</TextLink>
+              <TextLink href={postFooter.aboutLink.href}>
+                {postFooter.aboutLink.label}
+              </TextLink>
+              <TextLink href={postFooter.backLink.href}>
+                {postFooter.backLink.label}
+              </TextLink>
             </div>
           </aside>
         </Container>
@@ -188,7 +206,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </Container>
         </Section>
       )}
-      <CtaBand {...blogCta} />
+      <CtaBand cmsEdit="blog.cta" {...blogCta} />
     </>
   );
 }

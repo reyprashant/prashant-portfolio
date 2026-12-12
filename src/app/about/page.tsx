@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Section } from "@/components/layout/Section";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Bios } from "@/components/sections/about/Bios";
 import { EducationSkills } from "@/components/sections/about/EducationSkills";
 import { HowIWork } from "@/components/sections/about/HowIWork";
@@ -13,16 +14,21 @@ import { StoryChapters } from "@/components/sections/about/StoryChapters";
 import { Timeline } from "@/components/sections/about/Timeline";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { aboutCta, aboutHero } from "@/data/about";
-import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
+import { profilePageSchema } from "@/lib/schema";
+import { getContent } from "@/lib/cms/content";
 
-export const metadata: Metadata = buildMetadata("about");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("about");
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getContent();
+  const seoPages = content.seo;
+  const { hero: aboutHero, cta: aboutCta } = content.about;
   return (
     <>
-      <Section surface="black" ariaLabel="About introduction">
+      <Section cmsEdit="about.hero" surface="black" ariaLabel="About introduction">
         <Container className="flex flex-col gap-10">
           <Breadcrumbs
             items={[{ label: seoPages.about.label, href: seoPages.about.path }]}
@@ -44,7 +50,14 @@ export default function AboutPage() {
       <HowIWork />
       <EducationSkills />
       <Bios />
-      <CtaBand {...aboutCta} />
+      <CtaBand cmsEdit="about.cta" {...aboutCta} />
+      <JsonLd
+        data={profilePageSchema(
+          content.site,
+          seoPages.about.path,
+          seoPages.about.updated,
+        )}
+      />
     </>
   );
 }

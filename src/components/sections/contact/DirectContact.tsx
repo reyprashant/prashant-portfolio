@@ -1,22 +1,30 @@
 /**
- * DirectContact: LinkedIn and location are always shown. Email and phone
- * appear only when configured (plan 12.1).
+ * DirectContact: personal and work email, social profiles as logos, and
+ * location. Phone appears only when configured.
  */
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TextLink } from "@/components/ui/TextLink";
-import { directContact } from "@/data/contact";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/cms/content";
 
-export function DirectContact() {
+export async function DirectContact() {
+  const { site, contact } = await getContent();
+  const directContact = contact.direct;
   const rows: Array<{ label: string; value: React.ReactNode }> = [];
 
-  if (site.contact.email) {
-    rows.push({
-      label: directContact.labels.email,
-      value: (
-        <TextLink href={`mailto:${site.contact.email}`}>{site.contact.email}</TextLink>
-      ),
-    });
-  }
+  rows.push({
+    label: directContact.labels.email,
+    value: (
+      <TextLink href={`mailto:${site.contact.email}`}>{site.contact.email}</TextLink>
+    ),
+  });
+  rows.push({
+    label: directContact.labels.workEmail,
+    value: (
+      <TextLink href={`mailto:${site.contact.workEmail}`}>
+        {site.contact.workEmail}
+      </TextLink>
+    ),
+  });
   if (site.contact.phone) {
     rows.push({
       label: directContact.labels.phone,
@@ -28,12 +36,8 @@ export function DirectContact() {
     });
   }
   rows.push({
-    label: directContact.labels.linkedin,
-    value: (
-      <TextLink href={site.contact.linkedin} external>
-        {site.contact.linkedinLabel}
-      </TextLink>
-    ),
+    label: directContact.labels.social,
+    value: <SocialLinks profiles={site.social} tone="light" className="pt-1" />,
   });
   rows.push({ label: directContact.labels.location, value: site.location });
 
@@ -45,10 +49,10 @@ export function DirectContact() {
         {rows.map((row) => (
           <div
             key={row.label}
-            className="grid grid-cols-1 gap-1 border-t border-line py-4 sm:grid-cols-[160px_1fr]"
+            className="grid grid-cols-1 gap-1 border-t border-line py-4 md:grid-cols-[160px_minmax(0,1fr)]"
           >
             <dt className="type-eyebrow pt-1 text-fg-eyebrow">{row.label}</dt>
-            <dd className="type-body text-fg">{row.value}</dd>
+            <dd className="type-body min-w-0 break-words text-fg">{row.value}</dd>
           </div>
         ))}
       </dl>

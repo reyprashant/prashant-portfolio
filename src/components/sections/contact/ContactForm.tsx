@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { InputField, SelectField, TextareaField } from "@/components/ui/FormField";
 import { TextLink } from "@/components/ui/TextLink";
 import { sendMessage } from "@/app/contact/actions";
+import { trackEvent } from "@/lib/analytics";
 import { contactForm, topicOptions } from "@/data/contact";
 import { initialContactState, type ContactField } from "@/lib/contact-schema";
 
@@ -33,6 +34,15 @@ export function ContactForm({
   const [state, formAction, pending] = useActionState(sendMessage, initialContactState);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const leadSent = useRef(false);
+
+  // GA4 key event: one generate_lead per accepted submission. Only the form
+  // id is sent, never what the visitor typed.
+  useEffect(() => {
+    if (state.status !== "success" || leadSent.current) return;
+    leadSent.current = true;
+    trackEvent("generate_lead", { form_id: "contact" });
+  }, [state.status]);
 
   // After a server response, move focus to the first invalid field or the status message.
   useEffect(() => {

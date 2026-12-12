@@ -16,11 +16,21 @@ type RoleListProps = {
   lines: readonly string[];
   intro?: string;
   items: readonly Role[];
+  /** CMS page-editor block id for edit mode, e.g. "work.ventures". */
+  cmsEdit?: string;
 };
 
-export function RoleList({ id, surface, eyebrow, lines, intro, items }: RoleListProps) {
+export function RoleList({
+  id,
+  surface,
+  eyebrow,
+  lines,
+  intro,
+  items,
+  cmsEdit,
+}: RoleListProps) {
   return (
-    <Section surface={surface} id={id}>
+    <Section surface={surface} id={id} cmsEdit={cmsEdit}>
       <Container>
         <Reveal>
           <SectionHead eyebrow={eyebrow} lines={lines} intro={intro} />
