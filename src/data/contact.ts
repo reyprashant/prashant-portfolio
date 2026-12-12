@@ -50,7 +50,7 @@ export const directContact = {
   labels: {
     email: "Email",
     workEmail: "Work email",
-    elsewhere: "Elsewhere",
+    social: "Social",
     phone: "Phone or WhatsApp",
     linkedin: "LinkedIn",
     location: "Location",

@@ -173,9 +173,19 @@ test("social profiles and emails are linked and in Person.sameAs", async ({ page
   for (const href of profiles) {
     await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
   }
-  await expect(
-    page.locator('a[href="mailto:prashantadhikari1216@gmail.com"]'),
-  ).toHaveCount(1);
+  // Personal email: once in the footer, once in the contact block.
+  for (const region of ["footer", "main"]) {
+    await expect(
+      page.locator(`${region} a[href="mailto:prashantadhikari1216@gmail.com"]`),
+    ).toHaveCount(1);
+  }
+  // Social logos in the footer and the contact block, each with a name.
+  for (const region of ["footer", "main"]) {
+    await expect(page.locator(`${region} a[rel~="me"]`)).toHaveCount(profiles.length);
+    for (const name of ["LinkedIn", "GitHub", "Medium", "Instagram", "Facebook"]) {
+      await expect(page.locator(`${region} a[aria-label^="${name}"]`)).toHaveCount(1);
+    }
+  }
   await expect(
     page.locator('a[href="mailto:prashantadhikari@dioriteinnovation.com"]'),
   ).toHaveCount(1);

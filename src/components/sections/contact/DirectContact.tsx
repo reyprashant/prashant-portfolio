@@ -1,7 +1,8 @@
 /**
- * DirectContact: personal and work email, LinkedIn, the other social
- * profiles and location. Phone appears only when configured.
+ * DirectContact: personal and work email, social profiles as logos, and
+ * location. Phone appears only when configured.
  */
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TextLink } from "@/components/ui/TextLink";
 import { directContact } from "@/data/contact";
 import { site } from "@/data/site";
@@ -34,26 +35,8 @@ export function DirectContact() {
     });
   }
   rows.push({
-    label: directContact.labels.linkedin,
-    value: (
-      <TextLink href={site.contact.linkedin} external>
-        {site.contact.linkedinLabel}
-      </TextLink>
-    ),
-  });
-  rows.push({
-    label: directContact.labels.elsewhere,
-    value: (
-      <span className="flex flex-wrap gap-x-5 gap-y-1">
-        {site.social
-          .filter((s) => s.label !== "LinkedIn")
-          .map((s) => (
-            <TextLink key={s.href} href={s.href} external>
-              {s.label}
-            </TextLink>
-          ))}
-      </span>
-    ),
+    label: directContact.labels.social,
+    value: <SocialLinks tone="light" className="pt-1" />,
   });
   rows.push({ label: directContact.labels.location, value: site.location });
 

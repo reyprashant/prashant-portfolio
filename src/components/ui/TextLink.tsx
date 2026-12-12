@@ -24,10 +24,12 @@ export function TextLink({ href, children, external, className }: TextLinkProps)
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(classes, className)}
+        // Inline, not inline-flex: when the text wraps, the arrow stays
+        // right after the last word instead of floating to the far edge.
+        className={cn(classes, "inline", className)}
       >
         {children}
-        <Icon name="external" size={16} />
+        <Icon name="external" size={16} className="ml-1 inline-block align-[-0.2em]" />
         <span className="visually-hidden"> (opens in a new tab)</span>
       </a>
     );

@@ -168,7 +168,7 @@ export const communityBand = {
   pillars: [
     {
       title: "Hackathons.",
-      body: "Regional Lead Organizer of the Pokhara Grandest Hackathon, a 3-day hackathon and project showcase. Organizer of CodeFest 2025, a national-level hackathon.",
+      body: "Regional Lead Organizer of the Pokhara Grandest Hackathon, a 3-day hackathon and project showcase. Organizer of CodeFest 2025 and CodeFest 2026, national-level hackathons, and Execution Lead on the 2026 Central Execution Committee.",
     },
     {
       title: "Communities.",

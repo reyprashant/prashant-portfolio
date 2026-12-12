@@ -76,7 +76,11 @@ export const pastRoles = {
       points: [
         "Ran an IT community organising tech events and discussions connecting students with industry professionals.",
       ],
-      link: { label: "lagrandee.edu.np", href: "https://lagrandee.edu.np", external: true },
+      link: {
+        label: "lagrandee.edu.np",
+        href: "https://lagrandee.edu.np",
+        external: true,
+      },
     },
     {
       organisation: "Leo Club of Pokhara Abhiyan",
@@ -97,12 +101,22 @@ export const pastRoles = {
       role: "Public Relations Officer",
       dates: "",
       points: ["Public relations for the Leo district council covering Nepal."],
-      link: { label: "ldc325inepal.org", href: "https://ldc325inepal.org/", external: true },
+      link: {
+        label: "ldc325inepal.org",
+        href: "https://ldc325inepal.org/",
+        external: true,
+      },
     },
   ] satisfies Role[],
 };
 
 const eventItems: EventItem[] = [
+  {
+    name: "CodeFest 2026",
+    role: "Organizer, Execution Lead, Central Execution Committee",
+    description:
+      "The 2026 edition of the national-level hackathon in Nepal. Organizer and Execution Lead on the Central Execution Committee, leading how the event was carried out.",
+  },
   {
     name: "Pokhara Grandest Hackathon",
     role: "Regional Lead Organizer",
