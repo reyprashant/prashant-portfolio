@@ -20,6 +20,8 @@ type SectionProps = {
   padded?: boolean;
   /** Accessible name when the section has no visible heading of its own. */
   ariaLabel?: string;
+  /** Block id in the CMS page editor (e.g. "home.whatIDo"); edit mode puts an Edit button on it. */
+  cmsEdit?: string;
 };
 
 export function Section({
@@ -29,11 +31,13 @@ export function Section({
   className,
   padded = true,
   ariaLabel,
+  cmsEdit,
 }: SectionProps) {
   return (
     <section
       id={id}
       aria-label={ariaLabel}
+      data-cms-edit={cmsEdit}
       className={cn(
         `surface-${surface}`,
         padded && "section-y",

@@ -28,7 +28,7 @@ export default async function AboutPage() {
   const { hero: aboutHero, cta: aboutCta } = content.about;
   return (
     <>
-      <Section surface="black" ariaLabel="About introduction">
+      <Section cmsEdit="about.hero" surface="black" ariaLabel="About introduction">
         <Container className="flex flex-col gap-10">
           <Breadcrumbs
             items={[{ label: seoPages.about.label, href: seoPages.about.path }]}
@@ -50,7 +50,7 @@ export default async function AboutPage() {
       <HowIWork />
       <EducationSkills />
       <Bios />
-      <CtaBand {...aboutCta} />
+      <CtaBand cmsEdit="about.cta" {...aboutCta} />
       <JsonLd
         data={profilePageSchema(
           content.site,

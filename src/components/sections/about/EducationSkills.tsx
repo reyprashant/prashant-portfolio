@@ -10,7 +10,7 @@ import { getContent } from "@/lib/cms/content";
 export async function EducationSkills() {
   const { education, skills } = (await getContent()).about;
   return (
-    <Section surface="white" id="education">
+    <Section cmsEdit="about.education" surface="white" id="education">
       <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <Reveal>
           <Eyebrow className="mb-5">{education.eyebrow}</Eyebrow>

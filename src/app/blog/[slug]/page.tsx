@@ -206,7 +206,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </Container>
         </Section>
       )}
-      <CtaBand {...blogCta} />
+      <CtaBand cmsEdit="blog.cta" {...blogCta} />
     </>
   );
 }

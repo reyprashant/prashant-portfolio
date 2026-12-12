@@ -12,7 +12,7 @@ import { getContent } from "@/lib/cms/content";
 export async function Bios() {
   const bios = (await getContent()).about.bios;
   return (
-    <Section surface="grey" id="bios">
+    <Section cmsEdit="about.bios" surface="grey" id="bios">
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <Reveal>
           <Eyebrow className="mb-5">{bios.eyebrow}</Eyebrow>

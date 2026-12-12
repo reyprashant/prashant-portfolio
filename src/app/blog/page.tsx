@@ -26,13 +26,14 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero
+        cmsEdit="blog.hero"
         breadcrumb={{ label: seoPages.blog.label, href: seoPages.blog.path }}
         eyebrow={blogHero.eyebrow}
         lines={blogHero.headingLines}
         accentLine={blogHero.accentLine}
         intro={blogHero.intro}
       />
-      <Section surface="white" ariaLabel="Posts">
+      <Section cmsEdit="blog.posts" surface="white" ariaLabel="Posts">
         <Container>
           {posts.length > 0 ? (
             <Reveal>
@@ -49,7 +50,7 @@ export default async function BlogPage() {
           )}
         </Container>
       </Section>
-      <CtaBand {...blogCta} />
+      <CtaBand cmsEdit="blog.cta" {...blogCta} />
     </>
   );
 }

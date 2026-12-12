@@ -6,7 +6,9 @@
  * WOFF2 files at build time, subsets to Latin and sets font-display: swap.
  */
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Bebas_Neue, Manrope } from "next/font/google";
+import { EditMode } from "@/components/cms/EditMode";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -91,6 +93,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Suspense fallback={null}>
+          <EditMode />
+        </Suspense>
         <JsonLd
           data={[
             personSchema(site, content.home.hero.imageMobile),

@@ -17,12 +17,13 @@ export default async function PrivacyPage() {
   return (
     <>
       <PageHero
+        cmsEdit="privacy.hero"
         breadcrumb={{ label: seoPages.privacy.label, href: seoPages.privacy.path }}
         eyebrow={privacyContent.eyebrow}
         lines={privacyContent.headingLines}
         intro={privacyContent.intro}
       />
-      <Section surface="white">
+      <Section cmsEdit="privacy.sections" surface="white">
         <Container className="max-w-3xl">
           <p className="type-small text-fg-muted">
             Last updated {privacyContent.updated}

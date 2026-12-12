@@ -11,6 +11,7 @@ export async function ProofStrip() {
   const stats = (await getContent()).home.stats;
   return (
     <Section
+      cmsEdit="home.stats"
       surface="black"
       padded={false}
       ariaLabel="Key figures"

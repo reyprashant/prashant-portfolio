@@ -18,6 +18,7 @@ export async function Hero() {
   const hero = (await getContent()).home.hero;
   return (
     <Section
+      cmsEdit="home.hero"
       surface="black"
       padded={false}
       className="relative overflow-hidden"

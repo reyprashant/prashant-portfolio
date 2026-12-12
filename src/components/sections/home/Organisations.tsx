@@ -56,7 +56,7 @@ function Tile({ name, role, dates, kind, href, logo }: Organisation) {
 export async function Organisations() {
   const organisations = (await getContent()).home.organisations;
   return (
-    <Section surface="white" id="organisations">
+    <Section cmsEdit="home.organisations" surface="white" id="organisations">
       <Container>
         <Reveal>
           <SectionHead

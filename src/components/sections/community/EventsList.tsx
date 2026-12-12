@@ -12,7 +12,7 @@ import { getContent } from "@/lib/cms/content";
 export async function EventsList() {
   const events = (await getContent()).community.events;
   return (
-    <Section surface="black" id="events">
+    <Section cmsEdit="community.events" surface="black" id="events">
       <Container>
         <Reveal>
           <SectionHead eyebrow={events.eyebrow} lines={events.headingLines} />

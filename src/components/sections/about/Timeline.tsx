@@ -11,7 +11,7 @@ import { getContent } from "@/lib/cms/content";
 export async function Timeline() {
   const timeline = (await getContent()).about.timeline;
   return (
-    <Section surface="black" id="timeline">
+    <Section cmsEdit="about.timeline" surface="black" id="timeline">
       <Container>
         <Reveal>
           <SectionHead eyebrow={timeline.eyebrow} lines={timeline.headingLines} />

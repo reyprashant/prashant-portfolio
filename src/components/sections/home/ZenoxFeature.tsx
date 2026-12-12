@@ -15,7 +15,7 @@ import { getContent } from "@/lib/cms/content";
 export async function ZenoxFeature() {
   const zenoxFeature = (await getContent()).home.zenoxFeature;
   return (
-    <Section surface="warm" id="zenox">
+    <Section cmsEdit="home.zenoxFeature" surface="warm" id="zenox">
       <Container>
         <Reveal className="grid grid-cols-1 gap-10 md:grid-cols-[42fr_58fr] md:items-center md:gap-16">
           <div className="order-2 flex flex-col items-start md:order-1">

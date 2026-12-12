@@ -11,7 +11,7 @@ import { getContent } from "@/lib/cms/content";
 export async function HowIWork() {
   const howIWork = (await getContent()).about.howIWork;
   return (
-    <Section surface="grey" id="how-i-work">
+    <Section cmsEdit="about.howIWork" surface="grey" id="how-i-work">
       <Container>
         <Reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <SectionHead

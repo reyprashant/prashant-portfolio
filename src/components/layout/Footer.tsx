@@ -48,7 +48,7 @@ export async function Footer() {
   const { site, home } = await getContent();
   const footerCta = home.footerCta;
   return (
-    <footer className="surface-black">
+    <footer className="surface-black" data-cms-edit="site.footerCta">
       <Container className="section-y">
         {/* Closing CTA */}
         <div className="grid grid-cols-1 items-end gap-8 border-b border-line-dark pb-14 lg:grid-cols-[1.5fr_1fr] lg:gap-16">

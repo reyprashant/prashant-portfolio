@@ -15,7 +15,7 @@ import { getContent } from "@/lib/cms/content";
 export async function CommunityBand() {
   const communityBand = (await getContent()).home.communityBand;
   return (
-    <Section surface="black" id="community">
+    <Section cmsEdit="home.communityBand" surface="black" id="community">
       <Container>
         <Reveal className="max-w-3xl">
           <Eyebrow className="mb-5">{communityBand.eyebrow}</Eyebrow>

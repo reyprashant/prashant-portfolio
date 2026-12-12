@@ -12,11 +12,13 @@ type CtaBandProps = {
   heading: string;
   line: string;
   cta: Cta;
+  /** CMS page-editor block id for edit mode, e.g. "about.cta". */
+  cmsEdit?: string;
 };
 
-export function CtaBand({ heading, line, cta }: CtaBandProps) {
+export function CtaBand({ heading, line, cta, cmsEdit }: CtaBandProps) {
   return (
-    <Section surface="warm" ariaLabel="Call to action">
+    <Section surface="warm" ariaLabel="Call to action" cmsEdit={cmsEdit}>
       <Container>
         <Reveal className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <h2 className="type-display-2 text-fg">{heading}</h2>

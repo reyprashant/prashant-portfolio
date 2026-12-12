@@ -18,6 +18,7 @@ export default async function WorkPage() {
   return (
     <>
       <PageHero
+        cmsEdit="work.hero"
         breadcrumb={{ label: seo.work.label, href: seo.work.path }}
         eyebrow={work.hero.eyebrow}
         lines={work.hero.headingLines}
@@ -25,19 +26,21 @@ export default async function WorkPage() {
         intro={work.hero.intro}
       />
       <RoleList
+        cmsEdit="work.ventures"
         surface="white"
         eyebrow={work.venturesHead.eyebrow}
         lines={work.venturesHead.headingLines}
         items={work.ventures}
       />
       <RoleList
+        cmsEdit="work.earlierRoles"
         id="earlier"
         surface="grey"
         eyebrow={work.earlierRoles.eyebrow}
         lines={work.earlierRoles.headingLines}
         items={work.earlierRoles.items}
       />
-      <CtaBand {...work.cta} />
+      <CtaBand cmsEdit="work.cta" {...work.cta} />
     </>
   );
 }

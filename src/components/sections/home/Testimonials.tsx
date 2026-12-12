@@ -43,7 +43,7 @@ function QuoteCard({ quote, name, role, organisation, photo }: Testimonial) {
 export async function Testimonials() {
   const testimonials = (await getContent()).home.testimonials;
   return (
-    <Section surface="white" id="testimonials">
+    <Section cmsEdit="home.testimonials" surface="white" id="testimonials">
       <Container>
         <Reveal>
           <SectionHead

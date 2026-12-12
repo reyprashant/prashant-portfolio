@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 export async function Programmes() {
   const programmes = (await getContent()).home.programmes;
   return (
-    <Section surface="grey" id="programmes">
+    <Section cmsEdit="home.programmes" surface="grey" id="programmes">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
           <Reveal className="flex flex-col items-start lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">

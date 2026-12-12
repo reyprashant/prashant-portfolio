@@ -18,6 +18,7 @@ export default async function NotFound() {
   const notFoundContent = (await getContent()).notFound;
   return (
     <Section
+      cmsEdit="site.notFound"
       surface="black"
       className="flex min-h-[calc(100svh-var(--header-h))] items-center"
     >

@@ -12,7 +12,7 @@ import { getContent } from "@/lib/cms/content";
 export async function WhatIDo() {
   const whatIDo = (await getContent()).home.whatIDo;
   return (
-    <Section surface="white" id="what-i-do">
+    <Section cmsEdit="home.whatIDo" surface="white" id="what-i-do">
       <Container>
         <Reveal>
           <SectionHead

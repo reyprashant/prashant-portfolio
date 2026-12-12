@@ -69,13 +69,14 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
+        cmsEdit="contact.hero"
         breadcrumb={{ label: seoPages.contact.label, href: seoPages.contact.path }}
         eyebrow={contactHero.eyebrow}
         lines={contactHero.headingLines}
         accentLine={contactHero.accentLine}
         intro={contactHero.intro}
       />
-      <Section surface="white">
+      <Section cmsEdit="contact.direct" surface="white">
         <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
           <div>
             <h2 className="type-h3 mb-8 text-fg">{contactForm.heading}</h2>

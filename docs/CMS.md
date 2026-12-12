@@ -32,6 +32,16 @@ The admin is at **prashantadhikari.com/admin/**.
 - **Local development:** the CMS runs on another origin (`http://127.0.0.1:8055`), so `next.config.ts` forwards the same paths with rewrites, and `localhost:3000/admin/` works too.
 - **No loop:** the rewrites switch off when `CMS_URL` is the site's own origin.
 
+## Edit mode (click to edit on the site)
+
+`src/components/cms/EditMode.tsx`, mounted in the root layout.
+
+- **Turning it on:** open any page with `?edit=1`, which the admin's "Edit on the website" button does.
+- **Turning it off:** `?edit=0`, or the "Exit edit mode" button. The flag lives in `sessionStorage`, so it also ends with the tab.
+- **What it adds:** while on, every element with `data-cms-edit="<page>.<block>"` gets an orange Edit button linking to `/admin/pages/<page>/#<block>` in the CMS page editor. After Save the editor returns there.
+- **Marking sections:** sections are marked through the `cmsEdit` prop on `Section`, `PageHero`, `CtaBand` and `RoleList`. The ids must match `portfolio/page_map.py` in the CMS.
+- **Visitors and security:** visitors never see edit mode unless they open an `?edit=1` link, and the buttons only lead to the admin sign-in. `tests/edit-mode.spec.ts` covers it.
+
 ## Not in the CMS
 
 These are part of the interface and change with the code, not the content:

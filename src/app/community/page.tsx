@@ -26,6 +26,7 @@ export default async function CommunityPage() {
   return (
     <>
       <PageHero
+        cmsEdit="community.hero"
         breadcrumb={{ label: seoPages.community.label, href: seoPages.community.path }}
         eyebrow={communityHero.eyebrow}
         lines={communityHero.headingLines}
@@ -34,6 +35,7 @@ export default async function CommunityPage() {
         image={communityHero.image}
       />
       <RoleList
+        cmsEdit="community.currentRoles"
         id="current"
         surface="white"
         eyebrow={currentRoles.eyebrow}
@@ -41,6 +43,7 @@ export default async function CommunityPage() {
         items={currentRoles.items}
       />
       <RoleList
+        cmsEdit="community.pastRoles"
         id="past"
         surface="grey"
         eyebrow={pastRoles.eyebrow}
@@ -48,7 +51,7 @@ export default async function CommunityPage() {
         items={pastRoles.items}
       />
       <EventsList />
-      <CtaBand {...communityCta} />
+      <CtaBand cmsEdit="community.cta" {...communityCta} />
     </>
   );
 }

@@ -18,7 +18,7 @@ export async function LatestPosts() {
   if (posts.length === 0) return null;
 
   return (
-    <Section surface="grey" id="blog">
+    <Section cmsEdit="home.latestPosts" surface="grey" id="blog">
       <Container>
         <Reveal>
           <SectionHead
