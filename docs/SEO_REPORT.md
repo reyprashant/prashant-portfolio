@@ -56,10 +56,10 @@ was connected. Priorities are judgement: branded queries first.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Google Search Console | Requires you | TXT record exists; Arc's Google account has no access. Steps in deployment doc §4 |
+| Google Search Console | Verified access; removals submitted | Sitemap submission and reindex requests wait for the deploy (deployment doc §4) |
 | XML sitemap | Implemented, awaiting deploy | 9 URLs, https, content lastmod, no redirects or 404s |
 | robots.txt | Implemented, awaiting deploy | Allows all, advertises the https sitemap |
-| Google Analytics 4 | Implemented, awaiting deploy | G-XYF47VX7J9 (from GTM-WB5W8DDB), loads only after consent |
+| Google Analytics 4 | Configured, awaiting deploy | G-XYF47VX7J9; stream URL fixed, 14-month retention, generate_lead key event |
 | Conversion tracking | Implemented, awaiting deploy | generate_lead, email/phone/LinkedIn/GitHub clicks, cv_download; no PII |
 | Mobile testing | Completed and verified (local) | 360, 390, 768, 1024, 1440px across 8 pages; Pixel 7 suite |
 | PageSpeed / Lighthouse | Completed (local), production re-run pending | Section D |

@@ -128,47 +128,56 @@ change is on the `seo-optimization` branch; `main` is untouched.
 
 ## 4. Google Search Console
 
-DNS already has a `google-site-verification=kcFl…` TXT record, so someone
-created a Domain property. The Google account currently signed in to the browser
-used for this audit has **no access** to it.
+Access confirmed (Domain property `sc-domain:prashantadhikari.com`).
 
-1. Sign in at https://search.google.com/search-console with the Google
-   account you used when adding that TXT record. If none of your accounts
-   sees `prashantadhikari.com`, choose *Add property → Domain →
-   prashantadhikari.com*. Google shows a TXT value: add it in Namecheap under
-   *Advanced DNS → TXT Record*, Host `@`, keeping the existing records, then
-   click *Verify*. DNS changes can take up to an hour.
-2. After step 3 is live: *Sitemaps* → submit `https://prashantadhikari.com/sitemap.xml`.
-3. *URL Inspection* → `https://prashantadhikari.com/` → *Request indexing*.
-   Repeat for `/about`, `/work`, `/community`. This replaces the cached
-   localhost canonicals faster than waiting.
-4. *Removals → New request → Remove all URLs with this prefix*:
-   `https://www.prashantadhikari.com/machines/` and
-   `https://www.prashantadhikari.com/service`. This hides the previous owner's
-   pages for about six months while the 410s remove them permanently.
-5. Weekly for the first month: *Pages* report (look for "Alternate page with
-   proper canonical" or "Duplicate, Google chose different canonical": both
-   should disappear), *Core Web Vitals*, and *Performance → Queries* filtered
-   to "prashant".
+State on 13 December 2026: 5 pages indexed, 49 not indexed, no sitemap
+ever submitted, no Core Web Vitals data yet.
+
+| Not-indexed reason | URLs | Cause | Fix |
+| --- | --- | --- | --- |
+| Duplicate without user-selected canonical (3) | /work, /privacy, a blog post | Canonical pointed at localhost | Deploy, then request indexing |
+| Alternate page with proper canonical tag (40) | Previous owner's www /machines and /contact?model= pages | Old site | 410 + www redirect (deploy), removals (done) |
+| Not found (3), Page with redirect (1) | http://www, an old machine URL, http apex | nginx | nginx config (step 2) |
+| Crawled, not indexed (2) | /icon?…, a font file | Asset URLs | Harmless |
+
+**Done (13 Dec 2026):** temporary removals submitted for the prefixes
+`https://www.prashantadhikari.com/machines/`, `…/service` and
+`…/contact?model=` (they apply to www and non-www, http and https; they last
+about six months and can be cancelled under *Removals*).
+
+**After deploying (step 3), in this order:**
+
+1. *Sitemaps* → submit `https://prashantadhikari.com/sitemap.xml`. Wait until
+   the deploy is live: the current live sitemap still lists localhost URLs.
+2. *URL Inspection* → `https://prashantadhikari.com/` → *Test live URL*; check
+   the user-declared canonical is `https://prashantadhikari.com/`, then
+   *Request indexing*. Repeat for `/work`, `/privacy`, `/about`, `/community`,
+   `/blog` and both blog posts.
+3. *Pages* report → for "Duplicate without user-selected canonical", click
+   *Validate fix*.
+4. Weekly for the first month: *Pages*, *Core Web Vitals*, and *Performance →
+   Queries* filtered to "prashant".
 
 ## 5. Google Analytics 4
 
-1. Done: property `G-XYF47VX7J9` exists, reached through the Google tag in
-   container `GTM-WB5W8DDB`. The site loads the G- ID directly with gtag.js
-   after consent. Do **not** also paste the GTM snippet into the site: both
-   would fire and every page view would count twice. If you later add
-   non-GA tags in GTM, switch the site to GTM instead of gtag, not both.
-2. Keep *Enhanced measurement* on, including *Page changes based on browser
-   history events* (this records App Router navigations). Do not add a
-   manual page_view.
-3. *Admin → Data collection*: leave Google signals **off**. *Data
-   retention*: 14 months.
-4. Docker builds use `G-XYF47VX7J9` by default (Dockerfile and compose).
-5. Verify: open the site, choose *Accept* in the banner, and watch *Reports →
-   Realtime*. Click the LinkedIn link in the footer; `linkedin_click` should
-   appear within a minute.
-6. *Admin → Events*: once `generate_lead` has arrived (send one test message
-   after step 7), toggle *Mark as key event*.
+Property `prashantadhikari.com` (account Prashant Adhikari), web stream
+"My Website", measurement ID `G-XYF47VX7J9`. This is also the Google tag inside
+container `GTM-WB5W8DDB`. The site loads the G- ID directly with gtag.js after
+consent. Do **not** also paste the GTM snippet into the site: both would fire
+and every page view would count twice.
+
+**Done (13 Dec 2026):**
+
+- Stream URL changed from `https://www.prashantadhikari.com` to
+  `https://prashantadhikari.com`.
+- Event data retention raised from 2 to 14 months (user data already 14).
+- `generate_lead` created and marked as a key event (counted once per event).
+- Checked: Google signals is off; enhanced measurement is on (page views,
+  scrolls, outbound clicks and 4 more).
+
+**After deploying:** open the site, choose *Accept* in the banner, and watch
+*Reports → Realtime*. The stream shows "No data received" until then because
+production does not load GA yet. Docker builds use `G-XYF47VX7J9` by default.
 
 Events the site sends (only after consent, never with form contents):
 
