@@ -4,7 +4,7 @@
 export const privacyContent = {
   eyebrow: "Privacy",
   headingLines: ["PRIVACY", "POLICY."] as const,
-  updated: "13 December 2026",
+  updated: "14 December 2026",
   intro:
     "This is the personal website of Prashant Adhikari, Pokhara, Nepal. It collects very little. This page explains what, why, and how to ask about it.",
   sections: [
@@ -12,10 +12,10 @@ export const privacyContent = {
       id: "contact-form",
       title: "Contact form",
       paragraphs: [
-        "When you send a message through the contact form, the name, email address, organisation, topic and message you type are emailed to me so I can reply. They are not stored in a database on this site. Delivery uses Resend, an email service, which processes the message only to deliver it.",
+        "When you send a message through the contact form, the name, email address, organisation, topic and message you type are sent to me so I can reply: they are saved in this site's private admin, which only I can sign in to, and may also be emailed to me. Email delivery uses Resend, an email service, which processes the message only to deliver it. Nothing is shared or sold.",
         "The form includes spam protection: a hidden field that only automated scripts fill in, a check on how quickly the form was submitted, and a limit on the number of submissions from one network address in a short period. Your network address is used for that limit only, held in memory for at most 15 minutes, and not written anywhere.",
         "When Cloudflare Turnstile is switched on, the form also runs Cloudflare's privacy-focused bot check, which does not set advertising cookies. Cloudflare's own privacy policy applies to that check.",
-        "Messages stay in my email inbox for as long as I need them to reply and follow up. Ask and I will delete yours.",
+        "Messages stay in the admin and my inbox for as long as I need them to reply and follow up. Ask and I will delete yours from both.",
       ],
     },
     {

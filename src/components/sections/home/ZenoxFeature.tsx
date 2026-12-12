@@ -10,9 +10,10 @@ import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { TextLink } from "@/components/ui/TextLink";
-import { zenoxFeature } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function ZenoxFeature() {
+export async function ZenoxFeature() {
+  const zenoxFeature = (await getContent()).home.zenoxFeature;
   return (
     <Section surface="warm" id="zenox">
       <Container>

@@ -6,8 +6,9 @@
  * Current and former positions use the schema.org Role pattern
  * (OrganizationRole wrapping memberOf) so start and end dates stay accurate.
  */
-import { images } from "@/data/images";
-import { aicn, diorite, site, zenox, type Affiliation } from "@/data/site";
+import { aicn, diorite, zenox, type Affiliation } from "@/data/site";
+import type { SiteInfo } from "@/lib/cms/model";
+import type { ImageAsset } from "@/types/content";
 import type { Breadcrumb, Post } from "@/types/content";
 import { absoluteUrl } from "@/lib/metadata";
 
@@ -17,7 +18,7 @@ const dioriteId = () => absoluteUrl("/#diorite-innovation");
 const aicnId = () => absoluteUrl("/#ai-community-in-nepal");
 const websiteId = () => absoluteUrl("/#website");
 
-const pokhara = {
+const pokhara = (site: SiteInfo) => ({
   "@type": "Place",
   name: "Pokhara, Nepal",
   address: {
@@ -26,7 +27,7 @@ const pokhara = {
     addressRegion: "Gandaki Province",
     addressCountry: "NP",
   },
-};
+});
 
 function role(a: Affiliation) {
   return {
@@ -43,14 +44,14 @@ function role(a: Affiliation) {
   };
 }
 
-export function personSchema() {
+export function personSchema(site: SiteInfo, portrait: ImageAsset) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": personId(),
     name: site.name,
     url: absoluteUrl("/"),
-    image: absoluteUrl(images.heroPortraitMobile.src),
+    image: portrait.src.startsWith("/") ? absoluteUrl(portrait.src) : portrait.src,
     description: site.description,
     jobTitle: site.jobTitle,
     hasOccupation: {
@@ -70,7 +71,7 @@ export function personSchema() {
         addressCountry: "NP",
       },
     },
-    homeLocation: pokhara,
+    homeLocation: pokhara(site),
     knowsAbout: site.knowsAbout,
     knowsLanguage: site.languages,
     sameAs: site.social.map((s) => s.href),
@@ -78,7 +79,7 @@ export function personSchema() {
   };
 }
 
-export function organizationSchema() {
+export function organizationSchema(site: SiteInfo) {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -96,7 +97,7 @@ export function organizationSchema() {
   };
 }
 
-export function dioriteSchema() {
+export function dioriteSchema(site: SiteInfo) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -113,7 +114,7 @@ export function dioriteSchema() {
 }
 
 /** AI Community in Nepal. */
-export function aicnSchema() {
+export function aicnSchema(site: SiteInfo) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -132,7 +133,7 @@ export function aicnSchema() {
   };
 }
 
-export function websiteSchema() {
+export function websiteSchema(site: SiteInfo) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -150,7 +151,7 @@ export function websiteSchema() {
  * ProfilePage for the About page, which is primarily about Prashant.
  * https://developers.google.com/search/docs/appearance/structured-data/profile-page
  */
-export function profilePageSchema(path: string, dateModified: string) {
+export function profilePageSchema(site: SiteInfo, path: string, dateModified: string) {
   const url = absoluteUrl(path);
   return {
     "@context": "https://schema.org",
@@ -179,7 +180,7 @@ export function breadcrumbSchema(items: Breadcrumb[]) {
 }
 
 /** BlogPosting schema for a post. The OG image route doubles as the image. */
-export function articleSchema(post: Post) {
+export function articleSchema(site: SiteInfo, post: Post) {
   const url = absoluteUrl(`/blog/${post.slug}`);
   return {
     "@context": "https://schema.org",

@@ -4,10 +4,11 @@
  */
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TextLink } from "@/components/ui/TextLink";
-import { directContact } from "@/data/contact";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/cms/content";
 
-export function DirectContact() {
+export async function DirectContact() {
+  const { site, contact } = await getContent();
+  const directContact = contact.direct;
   const rows: Array<{ label: string; value: React.ReactNode }> = [];
 
   rows.push({
@@ -36,7 +37,7 @@ export function DirectContact() {
   }
   rows.push({
     label: directContact.labels.social,
-    value: <SocialLinks tone="light" className="pt-1" />,
+    value: <SocialLinks profiles={site.social} tone="light" className="pt-1" />,
   });
   rows.push({ label: directContact.labels.location, value: site.location });
 

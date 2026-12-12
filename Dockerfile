@@ -8,7 +8,8 @@
 #
 # NEXT_PUBLIC_* values are baked into the static pages and client bundles at
 # build time, so they are passed as --build-arg. Server-only secrets (Resend,
-# Turnstile, CONTACT_*) are read at runtime and are passed with --env-file.
+# Turnstile, CONTACT_*, CMS_API_TOKEN, CMS_REVALIDATE_SECRET) are read at runtime and
+# are passed with --env-file. CMS_URL is needed at build time (build arg) and at runtime.
 # See .env.example for the full list.
 
 ARG NODE_VERSION=24
@@ -37,6 +38,9 @@ ARG NEXT_PUBLIC_CONTACT_EMAIL=
 ARG NEXT_PUBLIC_CONTACT_PHONE=
 ARG TURNSTILE_SITE_KEY=
 ARG SHOW_DRAFT_POSTS=
+# Django CMS origin. At build time it allows CMS-hosted images and prerenders pages with CMS content;
+# if the CMS is unreachable during the build, pages are built with the built-in content and refresh later.
+ARG CMS_URL=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
     NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=$NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION \
@@ -44,6 +48,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_CONTACT_PHONE=$NEXT_PUBLIC_CONTACT_PHONE \
     TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY \
     SHOW_DRAFT_POSTS=$SHOW_DRAFT_POSTS \
+    CMS_URL=$CMS_URL \
     NEXT_TELEMETRY_DISABLED=1 \
     NODE_ENV=production
 

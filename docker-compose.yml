@@ -13,6 +13,7 @@ services:
         NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
         NEXT_PUBLIC_CONTACT_PHONE: ${NEXT_PUBLIC_CONTACT_PHONE:-}
         TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        CMS_URL: ${CMS_URL:-}
     image: prashant-portfolio:latest
     # Server-only secrets (Resend, Turnstile secret, CONTACT_*) are read at runtime.
     env_file:

@@ -14,14 +14,18 @@ import { StoryChapters } from "@/components/sections/about/StoryChapters";
 import { Timeline } from "@/components/sections/about/Timeline";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { aboutCta, aboutHero } from "@/data/about";
-import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
 import { profilePageSchema } from "@/lib/schema";
+import { getContent } from "@/lib/cms/content";
 
-export const metadata: Metadata = buildMetadata("about");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("about");
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getContent();
+  const seoPages = content.seo;
+  const { hero: aboutHero, cta: aboutCta } = content.about;
   return (
     <>
       <Section surface="black" ariaLabel="About introduction">
@@ -47,7 +51,13 @@ export default function AboutPage() {
       <EducationSkills />
       <Bios />
       <CtaBand {...aboutCta} />
-      <JsonLd data={profilePageSchema(seoPages.about.path, seoPages.about.updated)} />
+      <JsonLd
+        data={profilePageSchema(
+          content.site,
+          seoPages.about.path,
+          seoPages.about.updated,
+        )}
+      />
     </>
   );
 }

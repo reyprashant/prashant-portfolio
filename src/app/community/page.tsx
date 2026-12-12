@@ -7,13 +7,22 @@ import { CtaBand } from "@/components/layout/CtaBand";
 import { PageHero } from "@/components/layout/PageHero";
 import { EventsList } from "@/components/sections/community/EventsList";
 import { RoleList } from "@/components/sections/work/RoleList";
-import { communityCta, communityHero, currentRoles, pastRoles } from "@/data/community";
-import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
+import { getContent } from "@/lib/cms/content";
 
-export const metadata: Metadata = buildMetadata("community");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("community");
+}
 
-export default function CommunityPage() {
+export default async function CommunityPage() {
+  const content = await getContent();
+  const seoPages = content.seo;
+  const {
+    hero: communityHero,
+    currentRoles,
+    pastRoles,
+    cta: communityCta,
+  } = content.community;
   return (
     <>
       <PageHero

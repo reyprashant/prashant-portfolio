@@ -7,9 +7,10 @@ import { Section } from "@/components/layout/Section";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { FeatureCard } from "@/components/sections/home/FeatureCard";
-import { whatIDo } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function WhatIDo() {
+export async function WhatIDo() {
+  const whatIDo = (await getContent()).home.whatIDo;
   return (
     <Section surface="white" id="what-i-do">
       <Container>

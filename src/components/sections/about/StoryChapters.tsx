@@ -7,10 +7,11 @@ import { Section } from "@/components/layout/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { chapters } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 import { cn } from "@/lib/cn";
 
-export function StoryChapters() {
+export async function StoryChapters() {
+  const chapters = (await getContent()).about.chapters;
   return (
     <Section surface="white" id="story">
       <Container className="flex flex-col gap-20 lg:gap-28">

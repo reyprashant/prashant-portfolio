@@ -5,9 +5,10 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { education, skills } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 
-export function EducationSkills() {
+export async function EducationSkills() {
+  const { education, skills } = (await getContent()).about;
   return (
     <Section surface="white" id="education">
       <Container className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">

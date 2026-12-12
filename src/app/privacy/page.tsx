@@ -5,13 +5,15 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { privacyContent } from "@/data/privacy";
-import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
+import { getContent } from "@/lib/cms/content";
 
-export const metadata: Metadata = buildMetadata("privacy");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("privacy");
+}
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { seo: seoPages, privacy: privacyContent } = await getContent();
   return (
     <>
       <PageHero

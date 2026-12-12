@@ -65,6 +65,11 @@ export const ventures: Role[] = [
   },
 ];
 
+export const venturesHead = {
+  eyebrow: "Now",
+  headingLines: ["WHERE I", "WORK TODAY."] as const,
+};
+
 export const earlierRoles = {
   eyebrow: "Earlier roles",
   headingLines: ["WHERE I", "LEARNED IT."] as const,
@@ -90,7 +95,11 @@ export const earlierRoles = {
         "Trained beginner and intermediate learners in Python, OOP and project-based learning.",
         "Guided 20+ students building real applications.",
       ],
-      link: { label: "xavtechnology.com.np", href: "https://xavtechnology.com.np/", external: true },
+      link: {
+        label: "xavtechnology.com.np",
+        href: "https://xavtechnology.com.np/",
+        external: true,
+      },
     },
     {
       organisation: "Gautam Software Developers",

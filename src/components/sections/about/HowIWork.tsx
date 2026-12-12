@@ -6,9 +6,10 @@ import { Section } from "@/components/layout/Section";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Pillar } from "@/components/ui/Pillar";
 import { Reveal } from "@/components/ui/Reveal";
-import { howIWork } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 
-export function HowIWork() {
+export async function HowIWork() {
+  const howIWork = (await getContent()).about.howIWork;
   return (
     <Section surface="grey" id="how-i-work">
       <Container>

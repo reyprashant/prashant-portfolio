@@ -10,10 +10,11 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
-import { programmes } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 import { cn } from "@/lib/cn";
 
-export function Programmes() {
+export async function Programmes() {
+  const programmes = (await getContent()).home.programmes;
   return (
     <Section surface="grey" id="programmes">
       <Container>
@@ -21,7 +22,9 @@ export function Programmes() {
           <Reveal className="flex flex-col items-start lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
             <Eyebrow className="mb-5">{programmes.eyebrow}</Eyebrow>
             <Heading as="h2" lines={programmes.headingLines} />
-            <p className="type-body-lg mt-7 max-w-prose text-fg-muted">{programmes.intro}</p>
+            <p className="type-body-lg mt-7 max-w-prose text-fg-muted">
+              {programmes.intro}
+            </p>
             <Button href={programmes.cta.href} variant="outline" className="mt-9">
               {programmes.cta.label}
             </Button>
@@ -34,7 +37,8 @@ export function Programmes() {
                 delay={Math.min(index, 3) * 0.06}
                 className={cn(
                   "grid grid-cols-[96px_1fr] gap-5 border-t border-line py-7 md:grid-cols-[140px_1fr] md:gap-10",
-                  item.featured && "surface-white -mx-5 mb-4 border-t-0 px-5 py-8 md:-mx-8 md:px-8",
+                  item.featured &&
+                    "surface-white -mx-5 mb-4 border-t-0 px-5 py-8 md:-mx-8 md:px-8",
                 )}
               >
                 <div className="flex flex-col gap-1">

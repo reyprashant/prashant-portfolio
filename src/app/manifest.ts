@@ -4,9 +4,10 @@
  * installed. Icon URLs are the routes produced by app/icon.tsx.
  */
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/cms/content";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { site } = await getContent();
   return {
     name: site.name,
     short_name: site.name,

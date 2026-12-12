@@ -1,11 +1,12 @@
 /**
- * SocialLinks: Prashant's profiles (site.social) as a row of brand logos.
+ * SocialLinks: Prashant's profiles (site.social from getContent()) as a row
+ * of brand logos. Profiles without a known logo are skipped.
  * Each link is a 44px square tap target with an accessible name, opens in a
  * new tab, and carries rel="me" to mark the profiles as his own.
  */
 import { SocialIcon, isSocialIconName } from "@/components/ui/SocialIcon";
-import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
+import type { NavLink } from "@/types/content";
 
 const tones = {
   dark: "border-line-dark text-on-dark hover:border-accent hover:text-accent",
@@ -13,15 +14,17 @@ const tones = {
 };
 
 export function SocialLinks({
+  profiles,
   tone = "dark",
   className,
 }: {
+  profiles: readonly NavLink[];
   tone?: keyof typeof tones;
   className?: string;
 }) {
   return (
     <ul className={cn("flex flex-wrap gap-2", className)}>
-      {site.social.map((profile) =>
+      {profiles.map((profile) =>
         isSocialIconName(profile.label) ? (
           <li key={profile.href}>
             <a

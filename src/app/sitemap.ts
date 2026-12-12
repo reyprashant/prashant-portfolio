@@ -7,12 +7,12 @@
  * because Google ignores both.
  */
 import type { MetadataRoute } from "next";
-import { seoPages } from "@/data/seo";
-import { getAllPosts } from "@/lib/blog";
+import { getContent } from "@/lib/cms/content";
+import { listPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/metadata";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const [posts, { seo: seoPages }] = await Promise.all([listPosts(), getContent()]);
 
   const pages: MetadataRoute.Sitemap = Object.values(seoPages).map((page) => ({
     url: absoluteUrl(page.path),

@@ -10,9 +10,10 @@ import { Heading } from "@/components/ui/Heading";
 import { Pillar } from "@/components/ui/Pillar";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { communityBand } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function CommunityBand() {
+export async function CommunityBand() {
+  const communityBand = (await getContent()).home.communityBand;
   return (
     <Section surface="black" id="community">
       <Container>

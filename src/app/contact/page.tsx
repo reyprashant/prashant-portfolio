@@ -10,8 +10,8 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { DirectContact } from "@/components/sections/contact/DirectContact";
-import { contactForm, contactHero, formUnavailable } from "@/data/contact";
-import { seoPages } from "@/data/seo";
+import { contactForm } from "@/data/contact";
+import { getContent } from "@/lib/cms/content";
 import {
   isContactLogMode,
   isTurnstileEnabled,
@@ -21,7 +21,9 @@ import {
 import { issueFormToken } from "@/lib/form-token";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildMetadata("contact");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("contact");
+}
 
 /**
  * The signed timestamp must be minted per request, not at build time, or the
@@ -33,6 +35,7 @@ async function RequestTimeContactForm() {
   // Decided per request so runtime environment variables are respected,
   // not the ones present when the page was prerendered.
   if (!shouldRenderContactForm()) {
+    const { formUnavailable } = (await getContent()).contact;
     return <p className="type-body max-w-prose text-fg-muted">{formUnavailable.body}</p>;
   }
   return (
@@ -60,7 +63,9 @@ function FormSkeleton() {
   );
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { seo: seoPages, contact } = await getContent();
+  const contactHero = contact.hero;
   return (
     <>
       <PageHero

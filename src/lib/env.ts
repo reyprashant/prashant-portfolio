@@ -67,7 +67,22 @@ export const serverEnv = {
   turnstileSecretKey: read("TURNSTILE_SECRET_KEY"),
   /** "true" includes draft posts in a production build (QA builds only). */
   showDraftPosts: read("SHOW_DRAFT_POSTS") === "true",
+  /**
+   * Django CMS (github.com/reyprashant/prashant-portfolio-cms), origin without
+   * a trailing slash, e.g. https://cms.prashantadhikari.com. Empty: the site
+   * uses the built-in content in src/data. See docs/CMS.md.
+   */
+  cmsUrl: read("CMS_URL").replace(/\/+$/, ""),
+  /** Shared with the CMS (CMS_API_TOKEN there): lets the contact form store messages in the CMS admin. */
+  cmsApiToken: read("CMS_API_TOKEN"),
+  /** Shared with the CMS (FRONTEND_REVALIDATE_SECRET there): authorises POST /api/revalidate. */
+  cmsRevalidateSecret: read("CMS_REVALIDATE_SECRET"),
 };
+
+/** True when contact messages can be stored in the CMS admin. */
+export function isContactStoreConfigured(): boolean {
+  return Boolean(serverEnv.cmsUrl && serverEnv.cmsApiToken);
+}
 
 export const isProduction = process.env.NODE_ENV === "production";
 
@@ -78,11 +93,11 @@ export function isContactDeliveryConfigured(): boolean {
   );
 }
 
-/** True when submissions should be logged instead of emailed. */
+/** True when submissions should be logged instead of emailed or stored. */
 export function isContactLogMode(): boolean {
   return (
     serverEnv.contactDeliveryMode === "log" ||
-    (!isProduction && !isContactDeliveryConfigured())
+    (!isProduction && !isContactDeliveryConfigured() && !isContactStoreConfigured())
   );
 }
 
@@ -92,7 +107,9 @@ export function isContactLogMode(): boolean {
  * never meets a form that silently drops their message.
  */
 export function shouldRenderContactForm(): boolean {
-  return isContactLogMode() || isContactDeliveryConfigured();
+  return (
+    isContactLogMode() || isContactDeliveryConfigured() || isContactStoreConfigured()
+  );
 }
 
 export function isTurnstileEnabled(): boolean {

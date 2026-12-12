@@ -9,12 +9,15 @@
  *   3. rate limit per IP: 5 per 15 minutes
  *   4. optional Turnstile verification when keys are configured
  *   5. Zod validation: field-level errors returned to the form
- *   6. deliver via Resend, or log in development when not configured
+ *   6. deliver: store in the CMS admin and/or email via Resend (whichever is
+ *      configured; success when at least one worked), or log in development
  */
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { contactForm } from "@/data/contact";
+import { storeContactMessage } from "@/lib/cms/contact";
 import {
+  isContactDeliveryConfigured,
   isContactLogMode,
   isProduction,
   isTurnstileEnabled,
@@ -160,6 +163,28 @@ export async function sendMessage(
     return { status: "success", message: contactForm.success };
   }
 
+  const [stored, emailed] = await Promise.all([
+    storeContactMessage(data, ip),
+    isContactDeliveryConfigured() ? sendEmail(data) : Promise.resolve(false),
+  ]);
+  if (stored || emailed) {
+    return { status: "success", message: contactForm.success };
+  }
+  return {
+    status: "error",
+    message: contactForm.genericError,
+    values: echoValues(formData),
+  };
+}
+
+/** Email the message with Resend. True when Resend accepted it. */
+async function sendEmail(data: {
+  name: string;
+  email: string;
+  organisation?: string;
+  topic: string;
+  message: string;
+}): Promise<boolean> {
   try {
     const resend = new Resend(serverEnv.resendApiKey);
     const result = await resend.emails.send({
@@ -178,19 +203,11 @@ export async function sendMessage(
     });
     if (result.error) {
       console.error("[contact] resend error", result.error);
-      return {
-        status: "error",
-        message: contactForm.genericError,
-        values: echoValues(formData),
-      };
+      return false;
     }
-    return { status: "success", message: contactForm.success };
+    return true;
   } catch (error) {
     console.error("[contact] delivery failed", error);
-    return {
-      status: "error",
-      message: contactForm.genericError,
-      values: echoValues(formData),
-    };
+    return false;
   }
 }

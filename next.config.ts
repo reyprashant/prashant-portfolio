@@ -22,6 +22,15 @@ const securityHeaders = [
   },
 ];
 
+/**
+ * Images uploaded to the CMS are served from its host (CMS_URL, e.g.
+ * https://cms.prashantadhikari.com/media/...). Only that host's /media/ path is
+ * allowed through the image optimiser. For local development against a CMS on
+ * 127.0.0.1 or localhost, local-IP optimisation is allowed for that host only.
+ */
+const cmsUrl = process.env.CMS_URL ? new URL(process.env.CMS_URL) : null;
+const cmsIsLocal = cmsUrl ? /^(localhost|127\.0\.0\.1)$/.test(cmsUrl.hostname) : false;
+
 const nextConfig: NextConfig = {
   // Emits .next/standalone with a minimal server.js and only the traced
   // node_modules, which the Dockerfile copies into the runtime image.
@@ -46,7 +55,8 @@ const nextConfig: NextConfig = {
     // AVIF first, WebP fallback. Browsers without either get the original.
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],
-    // Every image is a local file under /public, so no remote host is allowed.
+    remotePatterns: cmsUrl ? [new URL("/media/**", cmsUrl)] : [],
+    ...(cmsIsLocal ? { dangerouslyAllowLocalIP: true } : {}),
   },
 
   async redirects() {

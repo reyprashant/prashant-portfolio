@@ -12,9 +12,10 @@ import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { HeroImage } from "@/components/sections/home/HeroImage";
 import { TextLink } from "@/components/ui/TextLink";
-import { hero } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function Hero() {
+export async function Hero() {
+  const hero = (await getContent()).home.hero;
   return (
     <Section
       surface="black"

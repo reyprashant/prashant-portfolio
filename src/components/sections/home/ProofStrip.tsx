@@ -5,9 +5,10 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Stat } from "@/components/ui/Stat";
-import { stats } from "@/data/home";
+import { getContent } from "@/lib/cms/content";
 
-export function ProofStrip() {
+export async function ProofStrip() {
+  const stats = (await getContent()).home.stats;
   return (
     <Section
       surface="black"

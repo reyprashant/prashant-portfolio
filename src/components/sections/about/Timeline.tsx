@@ -6,9 +6,10 @@ import { Section } from "@/components/layout/Section";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { TimelineRow } from "@/components/ui/TimelineRow";
-import { timeline } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 
-export function Timeline() {
+export async function Timeline() {
+  const timeline = (await getContent()).about.timeline;
   return (
     <Section surface="black" id="timeline">
       <Container>

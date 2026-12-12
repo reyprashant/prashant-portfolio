@@ -1,40 +1,43 @@
 /**
- * Work page. Sections from PORTFOLIO_BRIEF.md 5.3.
+ * Work page. Sections from PORTFOLIO_BRIEF.md 5.3. Content: getContent().work
+ * (CMS "Roles" with section Work, and the work.* sections).
  */
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageHero } from "@/components/layout/PageHero";
 import { RoleList } from "@/components/sections/work/RoleList";
-import { seoPages } from "@/data/seo";
-import { earlierRoles, ventures, workCta, workHero } from "@/data/work";
+import { getContent } from "@/lib/cms/content";
 import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = buildMetadata("work");
+export function generateMetadata(): Promise<Metadata> {
+  return buildMetadata("work");
+}
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { work, seo } = await getContent();
   return (
     <>
       <PageHero
-        breadcrumb={{ label: seoPages.work.label, href: seoPages.work.path }}
-        eyebrow={workHero.eyebrow}
-        lines={workHero.headingLines}
-        accentLine={workHero.accentLine}
-        intro={workHero.intro}
+        breadcrumb={{ label: seo.work.label, href: seo.work.path }}
+        eyebrow={work.hero.eyebrow}
+        lines={work.hero.headingLines}
+        accentLine={work.hero.accentLine}
+        intro={work.hero.intro}
       />
       <RoleList
         surface="white"
-        eyebrow="Now"
-        lines={["WHERE I", "WORK TODAY."]}
-        items={ventures}
+        eyebrow={work.venturesHead.eyebrow}
+        lines={work.venturesHead.headingLines}
+        items={work.ventures}
       />
       <RoleList
         id="earlier"
         surface="grey"
-        eyebrow={earlierRoles.eyebrow}
-        lines={earlierRoles.headingLines}
-        items={earlierRoles.items}
+        eyebrow={work.earlierRoles.eyebrow}
+        lines={work.earlierRoles.headingLines}
+        items={work.earlierRoles.items}
       />
-      <CtaBand {...workCta} />
+      <CtaBand {...work.cta} />
     </>
   );
 }

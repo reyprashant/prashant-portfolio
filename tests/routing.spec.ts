@@ -111,8 +111,13 @@ test("production origin in canonicals, sitemap, robots and schema", async ({
   request,
 }) => {
   const loopback = /https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)[:/]/;
+  // A local CMS (CMS_URL=http://127.0.0.1:8055) legitimately serves images
+  // from a loopback host in development; only the site's own origin matters.
+  const cms = process.env.CMS_URL?.replace(/\/+$/, "");
+  const strip = (text: string) =>
+    cms ? text.split(cms).join("").split(encodeURIComponent(cms)).join("") : text;
   for (const path of ["/", "/about", "/robots.txt", "/sitemap.xml"]) {
-    const body = await (await request.get(path)).text();
+    const body = strip(await (await request.get(path)).text());
     expect(body, `${path} mentions a loopback origin`).not.toMatch(loopback);
   }
   const home = await (await request.get("/")).text();

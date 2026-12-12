@@ -8,7 +8,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { testimonials } from "@/data/testimonials";
+import { getContent } from "@/lib/cms/content";
 import type { Testimonial } from "@/types/content";
 
 function QuoteCard({ quote, name, role, organisation, photo }: Testimonial) {
@@ -40,7 +40,8 @@ function QuoteCard({ quote, name, role, organisation, photo }: Testimonial) {
   );
 }
 
-export function Testimonials() {
+export async function Testimonials() {
+  const testimonials = (await getContent()).home.testimonials;
   return (
     <Section surface="white" id="testimonials">
       <Container>

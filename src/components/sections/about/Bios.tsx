@@ -7,9 +7,10 @@ import { Section } from "@/components/layout/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { bios } from "@/data/about";
+import { getContent } from "@/lib/cms/content";
 
-export function Bios() {
+export async function Bios() {
+  const bios = (await getContent()).about.bios;
   return (
     <Section surface="grey" id="bios">
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">

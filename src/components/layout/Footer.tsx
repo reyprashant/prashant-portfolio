@@ -9,9 +9,8 @@ import { CookieSettingsButton } from "@/components/seo/CookieSettingsButton";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TextLink } from "@/components/ui/TextLink";
-import { footerCta } from "@/data/home";
 import { footerLegal, footerPages } from "@/data/nav";
-import { site } from "@/data/site";
+import { getContent } from "@/lib/cms/content";
 import { publicEnv } from "@/lib/env";
 import type { NavLink } from "@/types/content";
 
@@ -45,7 +44,9 @@ function LinkColumn({ title, links }: { title: string; links: readonly NavLink[]
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const { site, home } = await getContent();
+  const footerCta = home.footerCta;
   return (
     <footer className="surface-black">
       <Container className="section-y">
@@ -72,7 +73,7 @@ export function Footer() {
             >
               {site.contact.email}
             </a>
-            <SocialLinks tone="dark" className="mt-4" />
+            <SocialLinks profiles={site.social} tone="dark" className="mt-4" />
           </div>
           <LinkColumn title="Pages" links={footerPages} />
           <LinkColumn title="Places" links={site.places} />

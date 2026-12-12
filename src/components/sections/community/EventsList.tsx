@@ -7,9 +7,10 @@ import { Section } from "@/components/layout/Section";
 import { SectionHead } from "@/components/layout/SectionHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { events } from "@/data/community";
+import { getContent } from "@/lib/cms/content";
 
-export function EventsList() {
+export async function EventsList() {
+  const events = (await getContent()).community.events;
   return (
     <Section surface="black" id="events">
       <Container>
