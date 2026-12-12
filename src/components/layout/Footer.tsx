@@ -5,11 +5,13 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { CookieSettingsButton } from "@/components/seo/CookieSettingsButton";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { TextLink } from "@/components/ui/TextLink";
 import { footerCta } from "@/data/home";
 import { footerLegal, footerPages } from "@/data/nav";
 import { site } from "@/data/site";
+import { publicEnv } from "@/lib/env";
 import type { NavLink } from "@/types/content";
 
 function LinkColumn({ title, links }: { title: string; links: readonly NavLink[] }) {
@@ -78,15 +80,19 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="underline decoration-on-dark-muted/50 underline-offset-4 hover:text-white"
+                  className="inline-flex min-h-(--tap-min) items-center underline decoration-on-dark-muted/50 underline-offset-4 hover:text-white md:min-h-0"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
+            {publicEnv.gaMeasurementId && (
+              <li>
+                <CookieSettingsButton />
+              </li>
+            )}
           </ul>
         </div>
-
       </Container>
     </footer>
   );

@@ -116,7 +116,7 @@ export async function renderOgImage({
       >
         <div style={{ display: "flex", fontSize: 28, color: "#FFFFFF" }}>{site.name}</div>
         <div style={{ display: "flex", fontSize: 22, color: "#B4BCC3" }}>
-          {site.roles[0]} &middot; {site.location}
+          {site.jobTitle} &middot; Founder &amp; CEO, Zenox Academy
         </div>
       </div>
     </div>,

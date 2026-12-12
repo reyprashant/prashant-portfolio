@@ -33,7 +33,7 @@ export default async function BlogPage() {
         <Container>
           {posts.length > 0 ? (
             <Reveal>
-              <PostList posts={posts} />
+              <PostList posts={posts} preloadFirst />
             </Reveal>
           ) : (
             <Reveal className="flex max-w-prose flex-col items-start gap-6">

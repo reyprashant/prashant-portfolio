@@ -1,31 +1,19 @@
 /**
- * Favicon generated from the temporary PA monogram. Replace with the real
- * mark (app/icon.svg) when supplied.
+ * PNG favicons generated from the site lettermark (src/lib/icon.tsx).
+ * 32px for browser tabs, 192px and 512px for the web app manifest and for
+ * search result favicons (Google asks for a multiple of 48px; 192 qualifies).
+ * /favicon.ico (app/favicon.ico) covers clients that request it directly.
  */
-import { ImageResponse } from "next/og";
+import { renderIcon } from "@/lib/icon";
 
-export const size = { width: 64, height: 64 };
-export const contentType = "image/png";
+export function generateImageMetadata() {
+  return [
+    { id: "32", size: { width: 32, height: 32 }, contentType: "image/png" },
+    { id: "192", size: { width: 192, height: 192 }, contentType: "image/png" },
+    { id: "512", size: { width: 512, height: 512 }, contentType: "image/png" },
+  ];
+}
 
-export default function Icon() {
-  return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#000000",
-        color: "#FF6A00",
-        fontSize: 34,
-        fontWeight: 700,
-        letterSpacing: -1,
-        fontFamily: "Arial Narrow, Arial, sans-serif",
-      }}
-    >
-      PA
-    </div>,
-    size,
-  );
+export default async function Icon({ id }: { id: Promise<string> }) {
+  return renderIcon(Number(await id));
 }

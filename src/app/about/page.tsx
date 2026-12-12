@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Section } from "@/components/layout/Section";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Bios } from "@/components/sections/about/Bios";
 import { EducationSkills } from "@/components/sections/about/EducationSkills";
 import { HowIWork } from "@/components/sections/about/HowIWork";
@@ -16,6 +17,7 @@ import { Heading } from "@/components/ui/Heading";
 import { aboutCta, aboutHero } from "@/data/about";
 import { seoPages } from "@/data/seo";
 import { buildMetadata } from "@/lib/metadata";
+import { profilePageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildMetadata("about");
 
@@ -45,6 +47,7 @@ export default function AboutPage() {
       <EducationSkills />
       <Bios />
       <CtaBand {...aboutCta} />
+      <JsonLd data={profilePageSchema(seoPages.about.path, seoPages.about.updated)} />
     </>
   );
 }

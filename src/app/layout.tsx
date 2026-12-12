@@ -15,7 +15,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { seoPages } from "@/data/seo";
 import { site } from "@/data/site";
 import { publicEnv, siteUrl } from "@/lib/env";
-import { aicnSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/schema";
+import {
+  aicnSchema,
+  dioriteSchema,
+  organizationSchema,
+  personSchema,
+  websiteSchema,
+} from "@/lib/schema";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -42,13 +48,24 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     siteName: site.name,
     locale: "en_GB",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, email: false, address: false },
   ...(publicEnv.googleSiteVerification
     ? { verification: { google: publicEnv.googleSiteVerification } }
     : {}),
@@ -71,9 +88,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <JsonLd
-          data={[personSchema(), organizationSchema(), aicnSchema(), websiteSchema()]}
+          data={[
+            personSchema(),
+            websiteSchema(),
+            dioriteSchema(),
+            organizationSchema(),
+            aicnSchema(),
+          ]}
         />
-        <GoogleAnalytics />
+        {publicEnv.gaMeasurementId && (
+          <GoogleAnalytics measurementId={publicEnv.gaMeasurementId} />
+        )}
       </body>
     </html>
   );

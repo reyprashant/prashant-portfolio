@@ -11,13 +11,68 @@ export const site = {
   location: "Pokhara, Nepal",
   locality: "Pokhara",
   country: "Nepal",
-  /** Third-person one-liner used in schema and OG fallbacks. */
-  jobTitle: "Founder and CEO, Zenox Academy",
+  /** Primary professional title (CV headline). Used in Person schema. */
+  jobTitle: "Technical Project Manager",
+  /** Third-person summary used in Person schema. CV-confirmed facts only. */
+  description:
+    "Technical Project Manager at Diorite Innovation and Founder and CEO of Zenox Academy in Pokhara, Nepal. Leads Agile software projects and teams of 10 to 15 people, and organises tech communities, hackathons and training programmes.",
+  /** First entry is the primary role (footer, OG images). */
   roles: [
-    "Founder and CEO, Zenox Academy",
     "Technical Project Manager, Diorite Innovation",
+    "Founder and CEO, Zenox Academy",
     "Founder and Community Lead, AI Community in Nepal",
   ],
+  /** Topics from the CV skills and experience sections (Person.knowsAbout). */
+  knowsAbout: [
+    "Technical project management",
+    "Agile project management",
+    "Sprint planning",
+    "Stakeholder management",
+    "Requirements analysis",
+    "Process optimization and automation",
+    "Technology education",
+    "Tech community building",
+    "Hackathon organization",
+    "Event management",
+  ],
+  /**
+   * Community and leadership positions from the CV (Person.memberOf).
+   * `end` omitted means current. `id` links to an Organization node.
+   */
+  affiliations: [
+    {
+      organisation: "AI Community in Nepal",
+      id: "ai-community-in-nepal",
+      url: "https://aicommunitynepal.org",
+      role: "Community Lead",
+      start: "2025-11",
+    },
+    {
+      organisation: "National Innovation Center, Student Ambassadors Program",
+      url: "https://nicnepal.org/",
+      role: "Program Advisor",
+      start: "2025-08",
+    },
+    {
+      organisation: "Code For Change Pokhara",
+      url: "https://codeforchangenepal.com/",
+      role: "Project Lead",
+      start: "2025-01",
+      end: "2025-12",
+    },
+    {
+      organisation: "LA GRANDEE TechTalk",
+      role: "Project Lead",
+      start: "2024-04",
+      end: "2025-12",
+    },
+    {
+      organisation: "Leo Club of Pokhara Abhiyan",
+      role: "President",
+      start: "2024-07",
+      end: "2025-06",
+    },
+  ] satisfies Affiliation[],
   languages: ["Nepali", "English", "Hindi"],
   alumniOf: "Pokhara University",
   copyright: "2026 Prashant Adhikari",
@@ -54,6 +109,25 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/reyprashant",
     linkedinLabel: "linkedin.com/in/reyprashant",
   },
+} as const;
+
+export type Affiliation = {
+  organisation: string;
+  /** Fragment id of an Organization node defined in src/lib/schema.ts. */
+  id?: string;
+  url?: string;
+  role: string;
+  /** YYYY-MM */
+  start: string;
+  /** YYYY-MM; omitted for a current role. */
+  end?: string;
+};
+
+export const diorite = {
+  name: "Diorite Innovation",
+  url: "https://dioriteinnovation.com",
+  description:
+    "A systems engineering studio in Pokhara, Nepal that designs, builds and maintains software systems.",
 } as const;
 
 export const zenox = {

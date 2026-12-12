@@ -11,16 +11,49 @@ function read(name: string): string {
   return (process.env[name] ?? "").trim();
 }
 
-/** Canonical site origin without a trailing slash. */
-export const siteUrl: string = (
-  read("NEXT_PUBLIC_SITE_URL") || "http://localhost:3000"
-).replace(/\/+$/, "");
+/**
+ * NEXT_PUBLIC_* values must be read with literal `process.env.NAME` access so
+ * Next.js inlines them at build time. A dynamic process.env[name] lookup is
+ * read again at request time, and on partially prerendered pages (/contact)
+ * the static shell and the request-time render then disagree whenever the
+ * runtime environment differs from the build, which breaks hydration
+ * (React error 418).
+ */
+function clean(value: string | undefined): string {
+  return (value ?? "").trim();
+}
+
+/** The live site. Used when a production build is not given a real origin. */
+export const PRODUCTION_ORIGIN = "https://prashantadhikari.com";
+
+/**
+ * Canonical site origin without a trailing slash.
+ *
+ * A production build must never advertise localhost: in November 2026 the
+ * live site shipped with canonicals, sitemap, robots and schema all pointing
+ * at http://localhost:3000 because the Docker build arg defaulted to it. In a
+ * production build a missing or loopback value therefore falls back to the
+ * live origin. Set ALLOW_LOCAL_SITE_URL=true to keep a loopback origin (QA).
+ */
+function resolveSiteUrl(): string {
+  const configured = clean(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/+$/, "");
+  if (process.env.NODE_ENV !== "production") return configured || "http://localhost:3000";
+  const isLoopback = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?$/i.test(
+    configured,
+  );
+  if (!configured || (isLoopback && read("ALLOW_LOCAL_SITE_URL") !== "true")) {
+    return PRODUCTION_ORIGIN;
+  }
+  return configured;
+}
+
+export const siteUrl: string = resolveSiteUrl();
 
 export const publicEnv = {
-  gaMeasurementId: read("NEXT_PUBLIC_GA_MEASUREMENT_ID"),
-  googleSiteVerification: read("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"),
-  contactEmail: read("NEXT_PUBLIC_CONTACT_EMAIL"),
-  contactPhone: read("NEXT_PUBLIC_CONTACT_PHONE"),
+  gaMeasurementId: clean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
+  googleSiteVerification: clean(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
+  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  contactPhone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
   turnstileSiteKey: read("TURNSTILE_SITE_KEY"),
 };
 

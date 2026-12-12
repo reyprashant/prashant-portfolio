@@ -3,7 +3,7 @@
 # Production image for the portfolio (Next.js 16, standalone output).
 #
 #   docker build -t prashant-portfolio \
-#     --build-arg NEXT_PUBLIC_SITE_URL=https://example.com .
+#     --build-arg NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com .
 #   docker run -p 3000:3000 --env-file .env prashant-portfolio
 #
 # NEXT_PUBLIC_* values are baked into the static pages and client bundles at
@@ -29,7 +29,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Public values compiled into the build. Override with --build-arg.
-ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ARG NEXT_PUBLIC_SITE_URL=https://prashantadhikari.com
 ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=
 ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=

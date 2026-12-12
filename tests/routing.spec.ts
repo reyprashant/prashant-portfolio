@@ -53,7 +53,15 @@ test("open graph images render", async ({ request }) => {
 
 test("no broken internal links", async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const start of ["/", "/about", "/work", "/community", "/blog", "/contact", "/privacy"]) {
+  for (const start of [
+    "/",
+    "/about",
+    "/work",
+    "/community",
+    "/blog",
+    "/contact",
+    "/privacy",
+  ]) {
     await page.goto(start);
     const hrefs = await page
       .locator("a[href^='/']")
@@ -92,4 +100,63 @@ test("structured data is present and valid JSON", async ({ page }) => {
       "BreadcrumbList",
     ]),
   );
+});
+
+/**
+ * Production builds must never advertise a loopback origin. In November 2026
+ * the live site shipped canonicals, sitemap, robots and schema on
+ * http://localhost:3000; this guards against that regression.
+ */
+test("production origin in canonicals, sitemap, robots and schema", async ({
+  request,
+}) => {
+  const loopback = /https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)[:/]/;
+  for (const path of ["/", "/about", "/robots.txt", "/sitemap.xml"]) {
+    const body = await (await request.get(path)).text();
+    expect(body, `${path} mentions a loopback origin`).not.toMatch(loopback);
+  }
+  const home = await (await request.get("/")).text();
+  expect(home).toMatch(/<link rel="canonical" href="https:\/\/[^"]+"/);
+});
+
+test("favicon, icons and manifest", async ({ request }) => {
+  for (const path of ["/favicon.ico", "/icon/32", "/icon/192", "/apple-icon"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+  }
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(manifest.status()).toBe(200);
+  const json = await manifest.json();
+  expect(json.name).toBe("Prashant Adhikari");
+});
+
+test("home H1 names Prashant and his role", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText("Prashant Adhikari");
+  await expect(page.locator("h1")).toContainText("Technical Project Manager");
+});
+
+/** A previous owner's catalogue URLs are still in Google's index: 410 Gone. */
+test("legacy catalogue URLs return 410 Gone", async ({ request }) => {
+  for (const path of [
+    "/service",
+    "/machines/packing-material",
+    "/machines/pouch-sealing-machine/continous-band-sealer-frb770",
+  ]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.status(), path).toBe(410);
+    expect(res.headers()["x-robots-tag"]).toContain("noindex");
+  }
+  // Real pages are untouched.
+  expect((await request.get("/work", { maxRedirects: 0 })).status()).toBe(200);
+});
+
+test("www host redirects to the apex in one hop", async ({ request }) => {
+  const res = await request.get("/about?x=1", {
+    maxRedirects: 0,
+    headers: { host: "www.prashantadhikari.com" },
+  });
+  expect(res.status()).toBe(301);
+  expect(res.headers()["location"]).toBe("https://prashantadhikari.com/about?x=1");
 });

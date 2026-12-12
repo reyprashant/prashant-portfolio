@@ -27,7 +27,11 @@ export default function PrivacyPage() {
           </p>
           <div className="mt-10 flex flex-col gap-10">
             {privacyContent.sections.map((section) => (
-              <section key={section.title}>
+              <section
+                key={section.title}
+                id={section.id}
+                className="scroll-mt-(--header-h)"
+              >
                 <h2 className="type-h3 text-fg">{section.title}</h2>
                 <div className="mt-4 flex flex-col gap-4">
                   {section.paragraphs.map((paragraph) => (

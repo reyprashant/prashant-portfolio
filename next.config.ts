@@ -9,6 +9,10 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
+  // HTTPS only for a year. includeSubDomains is left off until www has a
+  // certificate (see docs/SEO_DEPLOYMENT.md); nginx may also set this.
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

@@ -45,10 +45,10 @@ export function DirectContact() {
         {rows.map((row) => (
           <div
             key={row.label}
-            className="grid grid-cols-1 gap-1 border-t border-line py-4 sm:grid-cols-[160px_1fr]"
+            className="grid grid-cols-1 gap-1 border-t border-line py-4 md:grid-cols-[160px_minmax(0,1fr)]"
           >
             <dt className="type-eyebrow pt-1 text-fg-eyebrow">{row.label}</dt>
-            <dd className="type-body text-fg">{row.value}</dd>
+            <dd className="type-body min-w-0 break-words text-fg">{row.value}</dd>
           </div>
         ))}
       </dl>

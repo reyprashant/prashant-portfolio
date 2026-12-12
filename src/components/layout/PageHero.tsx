@@ -43,7 +43,9 @@ export function PageHero({
             className="mt-4 aspect-[16/9] md:aspect-[21/9]"
             fill
             preload
-            quality={75}
+            // 60 keeps the LCP download small on mobile; the photo is
+            // full-bleed under a dark section so artefacts are not visible.
+            quality={60}
           />
         )}
       </Container>

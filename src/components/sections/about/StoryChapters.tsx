@@ -27,6 +27,8 @@ export function StoryChapters() {
                 <SmartImage
                   asset={chapter.image}
                   sizes="(min-width: 1100px) 620px, (min-width: 768px) 50vw, 100vw"
+                  // The first chapter photo is the mobile LCP element.
+                  preload={index === 0}
                 />
               </div>
               <div className={cn("flex flex-col", flip && "md:order-1")}>

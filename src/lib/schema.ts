@@ -1,16 +1,47 @@
 /**
- * JSON-LD builders. Facts come from src/data/site.ts only.
- * Person and Organization share stable @id values so Google links them.
+ * JSON-LD builders. Facts come from src/data/site.ts and the CV only; no
+ * ratings, reviews or awards are asserted. Entities share stable @id values
+ * so search engines can join the Person to the organisations and pages.
+ *
+ * Current and former positions use the schema.org Role pattern
+ * (OrganizationRole wrapping memberOf) so start and end dates stay accurate.
  */
-import { aicn, site, zenox } from "@/data/site";
-import type { Post } from "@/types/content";
+import { images } from "@/data/images";
+import { aicn, diorite, site, zenox, type Affiliation } from "@/data/site";
+import type { Breadcrumb, Post } from "@/types/content";
 import { absoluteUrl } from "@/lib/metadata";
-import type { Breadcrumb } from "@/types/content";
 
 const personId = () => absoluteUrl("/#person");
 const zenoxId = () => absoluteUrl("/#zenox-academy");
+const dioriteId = () => absoluteUrl("/#diorite-innovation");
 const aicnId = () => absoluteUrl("/#ai-community-in-nepal");
 const websiteId = () => absoluteUrl("/#website");
+
+const pokhara = {
+  "@type": "Place",
+  name: "Pokhara, Nepal",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.locality,
+    addressRegion: "Gandaki Province",
+    addressCountry: "NP",
+  },
+};
+
+function role(a: Affiliation) {
+  return {
+    "@type": "OrganizationRole",
+    roleName: a.role,
+    startDate: a.start,
+    ...(a.end ? { endDate: a.end } : {}),
+    memberOf: {
+      "@type": "Organization",
+      ...(a.id ? { "@id": absoluteUrl(`/#${a.id}`) } : {}),
+      name: a.organisation,
+      ...(a.url ? { url: a.url } : {}),
+    },
+  };
+}
 
 export function personSchema() {
   return {
@@ -19,25 +50,31 @@ export function personSchema() {
     "@id": personId(),
     name: site.name,
     url: absoluteUrl("/"),
+    image: absoluteUrl(images.heroPortraitMobile.src),
+    description: site.description,
     jobTitle: site.jobTitle,
-    worksFor: [
-      { "@type": "Organization", "@id": zenoxId(), name: zenox.name, url: zenox.url },
-      {
-        "@type": "Organization",
-        name: "Diorite Innovation",
-        url: "https://dioriteinnovation.com",
-      },
-      { "@type": "Organization", "@id": aicnId(), name: aicn.name, url: aicn.url },
-    ],
-    alumniOf: { "@type": "CollegeOrUniversity", name: site.alumniOf },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.locality,
-      addressCountry: "NP",
+    hasOccupation: {
+      "@type": "Occupation",
+      name: site.jobTitle,
+      occupationLocation: { "@type": "City", name: "Pokhara" },
+      skills: site.knowsAbout.join(", "),
     },
+    worksFor: [{ "@id": dioriteId() }, { "@id": zenoxId() }],
+    memberOf: site.affiliations.map(role),
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: site.alumniOf,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Pokhara",
+        addressCountry: "NP",
+      },
+    },
+    homeLocation: pokhara,
+    knowsAbout: site.knowsAbout,
     knowsLanguage: site.languages,
     sameAs: site.social.map((s) => s.href),
-    ...(site.contact.email ? { email: site.contact.email } : {}),
+    ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),
   };
 }
 
@@ -59,13 +96,30 @@ export function organizationSchema() {
   };
 }
 
-/** AI Community in Nepal, founded by Prashant in November 2025. */
+export function dioriteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": dioriteId(),
+    name: diorite.name,
+    url: diorite.url,
+    description: diorite.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.locality,
+      addressCountry: "NP",
+    },
+  };
+}
+
+/** AI Community in Nepal. */
 export function aicnSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": aicnId(),
     name: aicn.name,
+    alternateName: "AICN",
     url: aicn.url,
     description: aicn.description,
     foundingDate: aicn.founded,
@@ -83,8 +137,29 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": websiteId(),
     name: site.name,
+    alternateName: "prashantadhikari.com",
     url: absoluteUrl("/"),
     author: { "@id": personId() },
+    publisher: { "@id": personId() },
+    inLanguage: "en",
+  };
+}
+
+/**
+ * ProfilePage for the About page, which is primarily about Prashant.
+ * https://developers.google.com/search/docs/appearance/structured-data/profile-page
+ */
+export function profilePageSchema(path: string, dateModified: string) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${url}#profilepage`,
+    url,
+    name: `About ${site.name}`,
+    isPartOf: { "@id": websiteId() },
+    dateModified,
+    mainEntity: { "@id": personId() },
     inLanguage: "en",
   };
 }
@@ -102,20 +177,28 @@ export function breadcrumbSchema(items: Breadcrumb[]) {
   };
 }
 
-/** Article schema for a blog post. The OG image route doubles as the image. */
+/** BlogPosting schema for a post. The OG image route doubles as the image. */
 export function articleSchema(post: Post) {
   const url = absoluteUrl(`/blog/${post.slug}`);
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": `${url}#article`,
     headline: post.title,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { "@id": personId() },
+    // Name and url inline as well as @id: Google's article parser does not
+    // follow @id references for author.
+    author: {
+      "@type": "Person",
+      "@id": personId(),
+      name: site.name,
+      url: absoluteUrl("/"),
+    },
     publisher: { "@id": personId() },
-    mainEntityOfPage: url,
+    isPartOf: { "@id": websiteId() },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: post.cover
       ? post.cover.src.startsWith("/")
         ? absoluteUrl(post.cover.src)

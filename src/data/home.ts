@@ -8,12 +8,13 @@ import { images } from "@/data/images";
 import type { Cta, FeatureCardContent, Pillar, Programme, Stat } from "@/types/content";
 
 export const hero = {
-  eyebrow: "Founder, Project Manager, Community Organiser",
+  /** The page's H1, rendered in the eyebrow style above the tagline. */
+  title: "Prashant Adhikari, Technical Project Manager and Tech Entrepreneur",
   headingLines: ["BUILDING POKHARA'S", "NEXT BUILDERS."] as const,
   /** Index of the line rendered in the accent colour. */
   accentLine: 1,
   subline:
-    "I'm Prashant Adhikari. I run tech programmes, events and teams in Pokhara, and I founded Zenox Academy to help learners build skills that get them hired.",
+    "I'm Prashant Adhikari, Technical Project Manager at Diorite Innovation in Pokhara, Nepal. I run tech programmes, events and teams, and I founded Zenox Academy to help learners build skills that get them hired.",
   primary: { label: "Work with me", href: "/contact" } satisfies Cta,
   secondary: { label: "Read my story", href: "/about" } satisfies Cta,
   imageDesktop: images.heroPortraitDesktop,
@@ -27,7 +28,10 @@ export const hero = {
  */
 export const stats: Stat[] = [
   { value: "150+", label: "events organised and planned" },
-  { value: "8,000+", label: "students mentored, directly or through dedicated programmes" },
+  {
+    value: "8,000+",
+    label: "students mentored, directly or through dedicated programmes",
+  },
   { value: "20+", label: "projects shipped as Technical Project Manager" },
   { value: "50+", label: "job and internship placements created in Pokhara" },
 ];

@@ -19,3 +19,5 @@ scripts/qa
 Dockerfile
 docker-compose.yml
 .dockerignore
+
+claude-seo

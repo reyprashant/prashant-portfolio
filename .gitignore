@@ -52,3 +52,6 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+
+# Claude SEO skill source checked out locally; not part of the site
+/claude-seo/
