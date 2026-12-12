@@ -151,7 +151,7 @@ export const zenox = {
   name: "Zenox Academy",
   url: "https://zenoxacademy.com",
   description:
-    "A cohort-based technology school in Pokhara, Nepal, where small mentor-led groups learn by building real projects, online and in person.",
+    "A cohort-based IT training school in Pokhara, Nepal, where small mentor-led groups learn by building real projects, online and in person.",
   /** Corrected by Prashant on 2 November 2026; the CV said August 2025. */
   founded: "2026-08",
 } as const;

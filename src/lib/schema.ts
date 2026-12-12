@@ -119,7 +119,8 @@ export function aicnSchema() {
     "@type": "Organization",
     "@id": aicnId(),
     name: aicn.name,
-    alternateName: "AICN",
+    // "AI Community Nepal" is the form people type into Google (autocomplete, Dec 2026).
+    alternateName: ["AICN", "AI Community Nepal"],
     url: aicn.url,
     description: aicn.description,
     foundingDate: aicn.founded,

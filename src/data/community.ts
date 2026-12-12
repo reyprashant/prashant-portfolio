@@ -114,7 +114,7 @@ const eventItems: EventItem[] = [
     name: "CodeFest 2025",
     role: "Organizer",
     description:
-      "National-level hackathon. Coordinated participants, mentors and partners; oversaw logistics, registration, team coordination and event flow.",
+      "A national-level hackathon in Nepal. Coordinated participants, mentors and partners; oversaw logistics, registration, team coordination and event flow.",
   },
   {
     name: "Community events and workshops",

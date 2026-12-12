@@ -35,8 +35,22 @@ Ubuntu. Pages are prerendered HTML, so all content is crawlable without JS.
 
 ## B. Keyword map
 
-Search volumes are **not verified**: no keyword tool (DataForSEO, Ahrefs, GSC)
-was connected. Priorities are judgement: branded queries first.
+Search volumes are **not verified**. Google Ads Keyword Planner needs a payment
+method on the account, and only free tools are used, so the signup was
+stopped at the payment step (13 Dec 2026; no billing, no campaign). Instead,
+Google autocomplete (Nepal, English) was sampled as a free demand signal:
+
+| Query typed | Autocomplete shows | Reading |
+| --- | --- | --- |
+| prashant adhikari | "… hams", "dr prashant adhikari", "… groww", "… linkedin" | Name shared with others: H1, title and schema must say Technical Project Manager, Pokhara |
+| prashant adhikari pokhara / nepal / zenox | nothing | Low volume; still worth matching, cheap to win |
+| technical project manager nepal / pokhara | "it project manager in nepal", "project manager salary in nepal" | Mostly job-seeker intent; low value for this site |
+| ai community in nepal | "ai community nepal" | Added "AI Community Nepal" as schema alternateName |
+| code for change pokhara | "code for change nepal" | Covered on /community |
+| hackathon in nepal | "… 2026", "upcoming …", "biggest …", "codefest 2026 nepal" | Real demand: event write-ups on the blog would rank; CodeFest copy now says "hackathon in Nepal" |
+| it training in pokhara | "best it training institute in pokhara" | Zenox copy now says "IT training school"; the main target is zenoxacademy.com |
+
+Priorities are judgement: branded queries first.
 
 | Keyword | Target URL | Intent | Priority | Title (live after deploy) | Content action |
 | --- | --- | --- | --- | --- | --- |

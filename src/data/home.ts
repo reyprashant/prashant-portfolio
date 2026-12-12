@@ -186,7 +186,7 @@ export const communityBand = {
 export const zenoxFeature = {
   eyebrow: "What I'm building",
   headingLines: ["ZENOX", "ACADEMY."] as const,
-  body: "Zenox Academy is the cohort-based technology school I founded in Pokhara. Small, mentor-led groups learn by building real projects, online and in person.",
+  body: "Zenox Academy is the cohort-based IT training school I founded in Pokhara. Small, mentor-led groups learn by building real projects, online and in person.",
   /** Confirmed on zenoxacademy.com, 31 Oct 2026. Update when dates change. */
   programmesLine:
     "Current cohorts include DevOps and CloudOps (starts 22 December 2026) and the AI/ML Micro Degree (starts 12 January 2027).",
