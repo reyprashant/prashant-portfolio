@@ -16,6 +16,7 @@ import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getContent } from "@/lib/cms/content";
 import { publicEnv, siteUrl } from "@/lib/env";
+import { feedAlternate } from "@/lib/metadata";
 import {
   aicnSchema,
   dioriteSchema,
@@ -43,6 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { seo, site } = await getContent();
   return {
     metadataBase: new URL(siteUrl),
+    alternates: { types: feedAlternate },
     title: {
       default: seo.home.title,
       template: `%s | ${site.name}`,

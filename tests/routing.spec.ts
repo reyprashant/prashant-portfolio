@@ -204,3 +204,39 @@ test("social profiles and emails are linked and in Person.sameAs", async ({ page
   expect(person.sameAs).toEqual(profiles);
   expect(person.email).toBe("mailto:prashantadhikari1216@gmail.com");
 });
+
+test("SEO support files are served", async ({ request }) => {
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  const llmsText = await llms.text();
+  expect(llmsText).toMatch(/^# Prashant Adhikari/);
+  expect(llmsText).toContain("## Pages");
+
+  const feed = await request.get("/feed.xml");
+  expect(feed.headers()["content-type"]).toContain("application/rss+xml");
+  const feedXml = await feed.text();
+  expect(feedXml).toContain("<rss");
+  expect(feedXml).toContain("/blog/");
+
+  const security = await (await request.get("/.well-known/security.txt")).text();
+  expect(security).toMatch(/^Contact: mailto:/m);
+  const expires = new Date(security.match(/^Expires: (.+)$/m)![1]!);
+  expect(expires.getTime()).toBeGreaterThan(Date.now());
+  expect(expires.getTime()).toBeLessThan(Date.now() + 366 * 24 * 60 * 60 * 1000);
+
+  expect(await (await request.get("/humans.txt")).text()).toContain(
+    "Owner: Prashant Adhikari",
+  );
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<image:loc>");
+});
+
+test("every page advertises the RSS feed", async ({ page }) => {
+  for (const path of ["/", "/about", "/blog/quantum-computing-dawn-of-new-era"]) {
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="alternate"][type="application/rss+xml"]'),
+    ).toHaveCount(1);
+  }
+});

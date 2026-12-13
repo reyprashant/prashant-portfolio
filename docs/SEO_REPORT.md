@@ -86,6 +86,11 @@ Priorities are judgement: branded queries first.
 | Open Graph | Implemented, awaiting deploy | 1200×630 per page; home card names both roles |
 | Structured data | Implemented, awaiting deploy | Person, WebSite, Organization ×3, ProfilePage, BreadcrumbList, BlogPosting; valid JSON (tested). Not yet run through Google's Rich Results Test |
 | Cookie consent and privacy | Implemented, awaiting deploy | Banner, Cookie settings, privacy policy rewritten. Not legal advice |
+| llms.txt | Implemented, awaiting deploy | /llms.txt: summary, pages, events, posts and profiles for AI assistants; built from CMS content |
+| RSS feed | Implemented, awaiting deploy | /feed.xml (RSS 2.0), linked from <head> on every page |
+| security.txt | Implemented, awaiting deploy | /.well-known/security.txt (RFC 9116), Expires always 180 days ahead |
+| humans.txt | Implemented, awaiting deploy | /humans.txt: owner, roles, contact, stack |
+| Image sitemap | Implemented, awaiting deploy | Photos per page and post covers listed in sitemap.xml for Google Images |
 | 404 page | Completed and verified | Real 404 status, noindex, site design |
 | Favicon | Implemented, awaiting deploy | favicon.ico, PNG 32/192/512, Apple 180, manifest |
 | 301 redirects | Implemented, partly requires you | App: legacy paths, /events, /notes, trailing slash (308), www to apex. nginx: http www and TLS for www |

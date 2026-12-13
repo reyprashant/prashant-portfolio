@@ -124,6 +124,9 @@ curl -s https://prashantadhikari.com/ | grep -o '<link rel="canonical"[^>]*>'
 curl -sI http://www.prashantadhikari.com/about           # 301 -> https://prashantadhikari.com/about
 curl -sI https://www.prashantadhikari.com/machines/x     # 301, then 410 on the apex
 curl -sI https://prashantadhikari.com/favicon.ico        # 200
+curl -s https://prashantadhikari.com/llms.txt | head -3   # "# Prashant Adhikari"
+curl -sI https://prashantadhikari.com/feed.xml           # 200, application/rss+xml
+curl -s https://prashantadhikari.com/.well-known/security.txt
 curl -s -o /dev/null -w '%{http_version}\n' https://prashantadhikari.com/  # 2
 ```
 

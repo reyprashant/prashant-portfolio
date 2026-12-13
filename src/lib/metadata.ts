@@ -14,13 +14,22 @@ export function absoluteUrl(path: string): string {
   return new URL(path, siteUrl).toString();
 }
 
+/**
+ * The blog's RSS feed, advertised in <head> on every page. Next.js replaces
+ * `alternates` as a whole when a page sets it, so every metadata builder that
+ * sets a canonical must include this too.
+ */
+export const feedAlternate = {
+  "application/rss+xml": [{ url: "/feed.xml", title: "Blog | Prashant Adhikari" }],
+};
+
 export async function buildMetadata(key: SeoPageKey): Promise<Metadata> {
   const page = (await getContent()).seo[key];
   const url = absoluteUrl(page.path);
   return {
     title: { absolute: page.title },
     description: page.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: feedAlternate },
     openGraph: {
       title: page.title,
       description: page.description,

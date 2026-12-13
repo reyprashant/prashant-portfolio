@@ -20,7 +20,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { getContent } from "@/lib/cms/content";
 import { findPost, getPostBody, listPosts, postParams } from "@/lib/posts";
 import { formatDate } from "@/lib/format";
-import { absoluteUrl } from "@/lib/metadata";
+import { absoluteUrl, feedAlternate } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
 
 type Params = { slug: string };
@@ -53,7 +53,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical },
+    alternates: { canonical, types: feedAlternate },
     openGraph: {
       type: "article",
       title: post.title,
